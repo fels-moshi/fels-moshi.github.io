@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>情報セキュリティマネジメント模試 第3回 解答・採点</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --sheet:#ffffff; --ink:#1f2633; --muted:#5f6878;
+  --omr:#1f3864; --omr-soft:#e8edf6; --rule:#d5ddea; --mark:#1f2633;
+  --ok:#1f7a55; --ok-soft:#e3f2ea; --ng:#b4342b; --ng-soft:#f8e3e1; --focus:#3b6fc4;
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-head:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-head);font-size:1.45rem;line-height:1.35;margin:0;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:var(--omr);font-weight:700}
+.lead{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+header{display:grid;gap:4px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:2px solid var(--omr)}
+.tab{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid var(--omr);background:var(--sheet);color:var(--omr);border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--omr);color:var(--sheet)}
+.tab small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700}
+.btn{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--omr);color:var(--sheet);border-color:var(--omr);font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.oval:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet{background:var(--sheet);border:1.5px solid var(--omr);border-radius:4px;margin-bottom:12px}
+.blockhead{display:flex;justify-content:space-between;gap:8px;background:var(--omr-soft);color:var(--omr);font-weight:700;font-size:.82rem;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--omr);text-align:right}
+.ovals{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oval{width:2.4em;height:1.7em;border-radius:50%;border:1.5px solid var(--omr);background:transparent;color:var(--omr);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.oval[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--sheet)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.card h3{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:.9rem;color:var(--muted);font-weight:400}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--f-head);font-size:1.1rem;margin:24px 0 8px}
+.wrong{display:flex;flex-wrap:wrap;gap:6px}
+.wrong span{font-size:.82rem;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.wrong b{color:var(--ng)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ng-soft);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.88rem}
+.howto{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto a{color:var(--omr)}
+footer{margin-top:32px;font-size:.78rem;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">情報セキュリティマネジメント試験 オリジナル模擬試験 全3回（フェルス模試制作部）</div>
+  <h1>第3回 解答・採点シート</h1>
+  <p class="lead">問題を解きながら記号をタップしてください。終わったら「採点する」で、科目A・科目Bの正解数と、まちがえた問題が出ます。名前などの入力は不要で、解答はこの端末の中だけに残ります。</p>
+</header>
+<section id="gate" class="card" hidden style="margin-bottom:16px">
+  <h3>合言葉を入れてください</h3>
+  <p class="note" style="margin:0 0 8px">合言葉は、本書の「本書の使い方」（紙の本は「本書の構成と使い方」）のページに書いてあります。一度入れると、この端末では次から入力不要です。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pw" class="btn" style="flex:1;min-width:10em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉"><button class="btn primary" id="pwok">はじめる</button></div>
+  <p class="note" id="pwmsg" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-A" aria-selected="true" data-v="A">科目A<small id="cnt-A">0/48</small></button>
+  <button class="tab" role="tab" id="tab-B" aria-selected="false" data-v="B">科目B<small id="cnt-B">0/12</small></button>
+  <button class="tab" role="tab" id="tab-res" aria-selected="false" data-v="res">結果<small>採点</small></button>
+</div>
+<section id="v-sheet">
+  <div class="bar">
+    <div><span class="timer" id="timer">2:00:00</span> <span class="note" style="display:inline">残り時間（本番と同じ120分）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="tbtn">タイマー開始</button>
+      <button class="btn primary" id="grade">採点する</button>
+    </div>
+  </div>
+  <div class="howto">使い方<ol><li>本の問題を見ながら、選んだ記号をタップします（もう一度タップで取り消し）。</li><li>科目A・科目Bとも終わったら「採点する」。</li><li>紙に書きたい方は<a href="answer-sheet-r3.pdf">印刷用の解答用紙（PDF）</a>をお使いください。</li></ol></div>
+  <div id="sheet"></div>
+  <div class="bar"><button class="btn" id="clear">この回の解答をすべて消す</button><button class="btn primary" id="grade2">採点する</button></div>
+  <div id="confirm" hidden class="confirm">この回の解答をすべて消します。よろしいですか？ <button class="btn" id="cyes">消す</button><button class="btn" id="cno">やめる</button></div>
+</section>
+<section id="v-res" hidden></section>
+</div>
+<footer>本試験はIRT方式の評価点で合否が決まるため、ここでの正解数は評価点や合否に換算できません。本模擬試験はIPA（情報処理推進機構）が発行・監修・公認するものではありません。© フェルス模試制作部</footer>
+</div>
+<script>
+const KEY=[["A", 1, 4, "3a3b679cb0d4e42c"], ["A", 2, 4, "5ab157b5488f50af"], ["A", 3, 4, "d7dbb1854e26ad25"], ["A", 4, 4, "5ef06144e33375ec"], ["A", 5, 4, "f4007e03c1d6385a"], ["A", 6, 4, "b1b07a1172f55f86"], ["A", 7, 4, "17e86b5746b5b93a"], ["A", 8, 4, "df57cd88d75d4268"], ["A", 9, 4, "d58b1603a3b93954"], ["A", 10, 4, "e6bf5a38b71ecd0c"], ["A", 11, 4, "59c18573a8e6bbbc"], ["A", 12, 4, "6fc5d6b7929e71c5"], ["A", 13, 4, "1cefcc9ef144164d"], ["A", 14, 4, "8220671ce426b682"], ["A", 15, 4, "9197bc96b1b6be6f"], ["A", 16, 4, "8518127e93cd45dc"], ["A", 17, 4, "5eddb4eced10e262"], ["A", 18, 4, "b47690612128c451"], ["A", 19, 4, "66ef994d9d6e582f"], ["A", 20, 4, "08107818673d6094"], ["A", 21, 4, "8815a4ca59aeec90"], ["A", 22, 4, "947829acb690bb62"], ["A", 23, 4, "2d5e8324154c73b8"], ["A", 24, 4, "038c58b2450a3749"], ["A", 25, 4, "e68a492a311de005"], ["A", 26, 4, "7ca4059028afdfe2"], ["A", 27, 4, "73d4aad05a46fb1f"], ["A", 28, 4, "4b3e2e4a364e5592"], ["A", 29, 4, "eb30015aee32d304"], ["A", 30, 4, "cf6aa60538889ca2"], ["A", 31, 4, "0d56fa9fd19e2280"], ["A", 32, 4, "7eac51139d5e2725"], ["A", 33, 4, "6ae2b1a487d1335d"], ["A", 34, 4, "aed0aa586aafa42d"], ["A", 35, 4, "69850505b0e8b431"], ["A", 36, 4, "2c609aefc71c8991"], ["A", 37, 4, "e65b7a7b8ed76e0b"], ["A", 38, 4, "54aded206d3bca4b"], ["A", 39, 4, "1859767c81a241d0"], ["A", 40, 4, "b1dc6ea080a07f93"], ["A", 41, 4, "4b7ba5aa23793dda"], ["A", 42, 4, "9b1618ef20401746"], ["A", 43, 4, "c77c09aa9b040552"], ["A", 44, 4, "5a0f6a1740e22f71"], ["A", 45, 4, "36a16c4c0f2837d4"], ["A", 46, 4, "24b5d59e4e648887"], ["A", 47, 4, "a45bf90146f6ec6f"], ["A", 48, 4, "4f9fc3f92d06acee"], ["B", 49, 8, "2ef43223d02f220b"], ["B", 50, 6, "abc75d3b852caf93"], ["B", 51, 6, "5005fc20cbea9621"], ["B", 52, 6, "3ebfdb57101f0f32"], ["B", 53, 8, "6c035f4d3bc004ba"], ["B", 54, 6, "694eb170fc64196b"], ["B", 55, 8, "54bfb6abafd3487a"], ["B", 56, 8, "71fc8b14fb350a32"], ["B", 57, 6, "bdbefe567279fc41"], ["B", 58, 6, "1a5a1067faa51dfa"], ["B", 59, 6, "bf836ae0f5fe7fbf"], ["B", 60, 6, "b702927716a9b6a0"]];
+const CHK="0d96db4d7054e317";
+const ST="sg2026_r3_v2";
+let PASS="", OKH={};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+const norm=t=>t.normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+let ans={}, view="A", remain=7200, running=false, tick=null;
+try{const s=JSON.parse(localStorage.getItem(ST)||"{}"); ans=s.ans||{}; if(typeof s.remain==="number") remain=s.remain;}catch(e){}
+function save(){try{localStorage.setItem(ST,JSON.stringify({ans,remain}))}catch(e){}}
+const MK="アイウエオカキクケコ";
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function counts(){["A","B"].forEach(s=>{const all=KEY.filter(q=>q[0]===s);document.getElementById("cnt-"+s).textContent=all.filter(q=>ans[q[1]]).length+"/"+all.length})}
+function render(){
+  const el=document.getElementById("sheet"); el.innerHTML="";
+  const qs=KEY.filter(q=>q[0]===view);
+  const box=document.createElement("div");box.className="sheet";
+  box.innerHTML=`<div class="blockhead"><span>科目${view}</span><span>問${qs[0][1]}〜${qs[qs.length-1][1]}</span></div>`;
+  qs.forEach(q=>{const r=document.createElement("div");r.className="row";let inner="";
+    for(let i=0;i<q[2];i++){const m=MK[i];inner+=`<button class="oval" aria-pressed="${ans[q[1]]===m}" data-n="${q[1]}" data-m="${m}" aria-label="問${q[1]} ${m}">${m}</button>`}
+    r.innerHTML=`<div class="qno">${q[1]}</div><div class="ovals">${inner}</div>`;box.appendChild(r)});
+  el.appendChild(box);
+}
+document.getElementById("sheet").addEventListener("click",e=>{
+  const b=e.target.closest(".oval");if(!b)return;const n=b.dataset.n,m=b.dataset.m;
+  ans[n]=ans[n]===m?"":m;save();
+  b.parentElement.querySelectorAll(".oval").forEach(o=>o.setAttribute("aria-pressed",ans[n]===o.dataset.m));counts()});
+async function grade(){
+  const r={A:[0,0],B:[0,0]},wrong=[];
+  for(const q of KEY){const a=ans[q[1]];const c=!!a&&(await sha(PASS+"|3|"+q[1]+"|"+a))===q[3];r[q[0]][1]++;if(c)r[q[0]][0]++;else wrong.push(q)}
+  const tot=r.A[0]+r.B[0],n=KEY.length,answered=KEY.filter(q=>ans[q[1]]).length;
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  const wl=wrong.map(q=>`<span>問${q[1]}　<b>×</b>（あなたの解答 ${ans[q[1]]||"未解答"}）</span>`).join("");
+  document.getElementById("v-res").innerHTML=`
+  <div class="summary">
+    <div class="card"><h3>合計</h3><div class="big">${tot}<small> / ${n}問（${pct(tot,n)}%）</small></div><p class="note">解答した問題 ${answered} / ${n}問</p></div>
+    <div class="card"><h3>科目A</h3><div class="big">${r.A[0]}<small> / ${r.A[1]}問（${pct(r.A[0],r.A[1])}%）</small></div></div>
+    <div class="card"><h3>科目B</h3><div class="big">${r.B[0]}<small> / ${r.B[1]}問（${pct(r.B[0],r.B[1])}%）</small></div></div>
+  </div>
+  <p class="note">本試験はIRT方式の評価点で合否が決まるため、正解数・正答率は評価点や合否に換算できません。苦手な問題の見つけ方としてお使いください。</p>
+  <h2>まちがえた問題（${wrong.length}問）</h2>
+  <div class="wrong">${wl||"<span>すべて正解です</span>"}</div>
+  <p class="note">正しい答えと解説は、本の解答・解説編で確認してください。</p>`;
+  show("res");
+}
+function show(v){view=v;["A","B","res"].forEach(x=>document.getElementById("tab-"+x).setAttribute("aria-selected",x===v));
+  document.getElementById("v-sheet").hidden=v==="res";document.getElementById("v-res").hidden=v!=="res";if(v!=="res")render();window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{t.dataset.v==="res"?grade():show(t.dataset.v)}));
+["grade","grade2"].forEach(x=>document.getElementById(x).addEventListener("click",grade));
+document.getElementById("tbtn").addEventListener("click",e=>{running=!running;e.target.textContent=running?"一時停止":"タイマー再開";
+  if(running)tick=setInterval(()=>{if(remain>0){remain--;document.getElementById("timer").textContent=fmt(remain);if(remain%10===0)save()}else{clearInterval(tick);running=false;e.target.textContent="時間終了"}},1000);else clearInterval(tick)});
+document.getElementById("clear").addEventListener("click",()=>document.getElementById("confirm").hidden=false);
+document.getElementById("cno").addEventListener("click",()=>document.getElementById("confirm").hidden=true);
+document.getElementById("cyes").addEventListener("click",()=>{ans={};remain=7200;document.getElementById("timer").textContent=fmt(remain);save();document.getElementById("confirm").hidden=true;render();counts()});
+document.getElementById("timer").textContent=fmt(remain);
+async function unlock(p,quiet){const n=norm(p);if((await sha("check|"+n))===CHK){PASS=n;try{localStorage.setItem("sg2026_pass",n)}catch(e){}
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;render();counts();return true}
+  if(!quiet)document.getElementById("pwmsg").textContent="合言葉がちがいます。本に書いてある文字をそのまま入れてください。";return false}
+document.getElementById("pwok").addEventListener("click",()=>unlock(document.getElementById("pw").value));
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(e.target.value)});
+(async()=>{let sp="";try{sp=localStorage.getItem("sg2026_pass")||""}catch(e){}
+  if(!(sp&&await unlock(sp,true)))document.getElementById("gate").hidden=false})();
+</script>
+</body></html>
