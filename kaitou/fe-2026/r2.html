@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>基本情報技術者模試 第2回 解答・採点</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --sheet:#ffffff; --ink:#1f2633; --muted:#5f6878;
+  --omr:#1f3864; --omr-soft:#e8edf6; --rule:#d5ddea; --mark:#1f2633;
+  --ok:#1f7a55; --ok-soft:#e3f2ea; --ng:#b4342b; --ng-soft:#f8e3e1; --focus:#3b6fc4;
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-head:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-head);font-size:1.45rem;line-height:1.35;margin:0;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:var(--omr);font-weight:700}
+.lead{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+header{display:grid;gap:4px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:2px solid var(--omr)}
+.tab{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid var(--omr);background:var(--sheet);color:var(--omr);border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--omr);color:var(--sheet)}
+.tab small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700}
+.btn{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--omr);color:var(--sheet);border-color:var(--omr);font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.oval:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet{background:var(--sheet);border:1.5px solid var(--omr);border-radius:4px;margin-bottom:12px}
+.blockhead{display:flex;justify-content:space-between;gap:8px;background:var(--omr-soft);color:var(--omr);font-weight:700;font-size:.82rem;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--omr);text-align:right}
+.ovals{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oval{width:2.4em;height:1.7em;border-radius:50%;border:1.5px solid var(--omr);background:transparent;color:var(--omr);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.oval[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--sheet)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.card h3{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:.9rem;color:var(--muted);font-weight:400}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--f-head);font-size:1.1rem;margin:24px 0 8px}
+.wrong{display:flex;flex-wrap:wrap;gap:6px}
+.wrong span{font-size:.82rem;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.wrong b{color:var(--ng)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ng-soft);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.88rem}
+.howto{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto a{color:var(--omr)}
+footer{margin-top:32px;font-size:.78rem;color:var(--muted)}
+</style>
+<style>
+.it{padding:10px 12px;border-bottom:1px solid var(--rule)}
+.it:last-child{border-bottom:0}
+.it .lab{font-weight:700;color:var(--omr);font-size:.85rem}
+.it .tx{font-size:.82rem;color:var(--muted);margin:2px 0 6px}
+.jl{display:grid;grid-template-columns:1fr 6.5em 1fr 6.5em;gap:4px;margin:3px 0}
+.jh{font-size:.72rem;color:var(--muted)}
+select,input.num{font:inherit;font-size:.85rem;padding:5px 4px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet);color:var(--ink);min-width:0;width:100%}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.amt{display:flex;gap:6px;align-items:center}
+.amt input{max-width:12em}
+@media (max-width:480px){.jl{grid-template-columns:1fr 4.6em 1fr 4.6em;gap:3px}.jl select,.jl input.num{font-size:.74rem;padding:5px 2px}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">基本情報技術者試験 独自模擬試験 3回分（フェルス模試制作部）</div>
+  <h1>第2回 解答・採点シート</h1>
+  <p class="lead">本の問題を見ながら、番号や記号をタップ（数値の問題は数字を入力）してください。「採点する」で、区分ごとの得点と、まちがえた問題が出ます。名前などの入力は不要で、解答はこの端末の中だけに残ります。</p>
+</header>
+<section id="gate" class="card" hidden style="margin-bottom:16px">
+  <h3>合言葉を入れてください</h3>
+  <p class="note" style="margin:0 0 8px">合言葉は、本書の「本書の使い方」（紙の本は「本書の構成と使い方」）のページに書いてあります。一度入れると、この端末では次から入力不要です。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pw" class="btn" style="flex:1;min-width:10em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉"><button class="btn primary" id="pwok">はじめる</button></div>
+  <p class="note" id="pwmsg" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-S" aria-selected="true" data-v="S">解答<small id="cnt-S">0/80</small></button>
+  <button class="tab" role="tab" id="tab-res" aria-selected="false" data-v="res">結果<small>採点</small></button>
+</div>
+<section id="v-sheet">
+  <div class="bar">
+    <div><span class="timer" id="timer">1:30:00</span> <span class="note" style="display:inline">残り時間（科目A 90分。科目Bは100分）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="tbtn">タイマー開始</button><button class="btn primary" id="grade">採点する</button></div>
+  </div>
+  <div class="howto">使い方<ol><li>選んだ番号・記号をタップします（もう一度タップで取り消し）。</li><li>数値の問題は数字だけを入れます（カンマ・単位は不要）。</li><li>紙に書きたい方は<a href="answer-sheet-r2.pdf">印刷用の解答用紙（PDF）</a>をお使いください。</li></ol></div>
+  <div id="sheet"></div>
+  <div class="bar"><button class="btn" id="clear">この回の解答をすべて消す</button><button class="btn primary" id="grade2">採点する</button></div>
+  <div id="confirm" hidden class="confirm">この回の解答をすべて消します。よろしいですか？ <button class="btn" id="cyes">消す</button><button class="btn" id="cno">やめる</button></div>
+</section>
+<section id="v-res" hidden></section>
+</div>
+<footer>本模擬試験はIPA（情報処理推進機構）が発行・監修・公認するものではありません。 © フェルス模試制作部</footer>
+</div>
+<script>
+const SEC=[{"name": "科目A", "short": "A", "full": 60, "q": [{"k": "A1", "n": 1, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "e9252cbfe508c6f5"}, {"k": "A2", "n": 2, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "69e3233175e399ed"}, {"k": "A3", "n": 3, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "f19df41da7e5d845"}, {"k": "A4", "n": 4, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "460bdb13eda364b1"}, {"k": "A5", "n": 5, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "385d53cc54c9f660"}, {"k": "A6", "n": 6, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "dfe8bc658b1e6e28"}, {"k": "A7", "n": 7, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "ac545edf7cafb379"}, {"k": "A8", "n": 8, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "bfcf09fa72dc0885"}, {"k": "A9", "n": 9, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "c7afa7cc9f03f2a9"}, {"k": "A10", "n": 10, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "95efa30837e4128c"}, {"k": "A11", "n": 11, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "11a6c3b378550da1"}, {"k": "A12", "n": 12, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "4559fd9cd1875b9d"}, {"k": "A13", "n": 13, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "bb027d36736bbe8d"}, {"k": "A14", "n": 14, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "ff1cb3b9b19c721b"}, {"k": "A15", "n": 15, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "65629f62d39ca9e2"}, {"k": "A16", "n": 16, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "ab820841b10f2a9c"}, {"k": "A17", "n": 17, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "e9de5891ec452e87"}, {"k": "A18", "n": 18, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "c294e568e0d2f626"}, {"k": "A19", "n": 19, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "d25e77b5dff5bbb7"}, {"k": "A20", "n": 20, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "a47d2378bb232dc5"}, {"k": "A21", "n": 21, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "0630e74f3d25fc4a"}, {"k": "A22", "n": 22, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "1a4b79f3c6319b7f"}, {"k": "A23", "n": 23, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "b51057298d08f495"}, {"k": "A24", "n": 24, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "e8ee07aa79a7d386"}, {"k": "A25", "n": 25, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "9dde6c61a03e0c24"}, {"k": "A26", "n": 26, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "a9e6a7b4778c7629"}, {"k": "A27", "n": 27, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "ee3450269c63fcb9"}, {"k": "A28", "n": 28, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "cedf9d35e502d4d1"}, {"k": "A29", "n": 29, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "2e4678eaee747c80"}, {"k": "A30", "n": 30, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "eab72ca0d9ccd7ed"}, {"k": "A31", "n": 31, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "398145a068db9842"}, {"k": "A32", "n": 32, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "fcdb676ba58688ec"}, {"k": "A33", "n": 33, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "a23504a52ac54df9"}, {"k": "A34", "n": 34, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "f91833c01bcdf2d8"}, {"k": "A35", "n": 35, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "3393f59ac714d197"}, {"k": "A36", "n": 36, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "b054d896ebda9d34"}, {"k": "A37", "n": 37, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "3bae69165f57415b"}, {"k": "A38", "n": 38, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "70d47aa44b91a688"}, {"k": "A39", "n": 39, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "a46b5e51b0bc0c00"}, {"k": "A40", "n": 40, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "aadf2765256ac998"}, {"k": "A41", "n": 41, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "de45de4bed6053a6"}, {"k": "A42", "n": 42, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "a248b45e7429cdc9"}, {"k": "A43", "n": 43, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "65aa1f2a1169b92b"}, {"k": "A44", "n": 44, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "2e5e9acad37ad78a"}, {"k": "A45", "n": 45, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "3aef73eb6420eab1"}, {"k": "A46", "n": 46, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "4f11a51ccb95f2c6"}, {"k": "A47", "n": 47, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "c3d191dcdc1fa8d5"}, {"k": "A48", "n": 48, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "d2af11149076a8e8"}, {"k": "A49", "n": 49, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "712a1f628cfd8901"}, {"k": "A50", "n": 50, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "7602028ee112166c"}, {"k": "A51", "n": 51, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "97c0fa00b8790e4f"}, {"k": "A52", "n": 52, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "76700e49d4b88ace"}, {"k": "A53", "n": 53, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "ad09f0282ee7ff26"}, {"k": "A54", "n": 54, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "1daa1b7e285fc6fe"}, {"k": "A55", "n": 55, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "3461e28f0b90336d"}, {"k": "A56", "n": 56, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "e64c070a7966df34"}, {"k": "A57", "n": 57, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "32e65e6c8f20eaba"}, {"k": "A58", "n": 58, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "9383a8c7f5cd33e8"}, {"k": "A59", "n": 59, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "e6196830198b3a03"}, {"k": "A60", "n": 60, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "fe804b1a2156c7bc"}], "pass": null}, {"name": "科目B", "short": "B", "full": 20, "q": [{"k": "B1", "n": 1, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "77083399a2f355b9"}, {"k": "B2", "n": 2, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "5385aec5b82d3b66"}, {"k": "B3", "n": 3, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "7759699598fceaa5"}, {"k": "B4", "n": 4, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "94fa5fbcdc3ccf9b"}, {"k": "B5", "n": 5, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "d872b1ed5c4a4ddb"}, {"k": "B6", "n": 6, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "a3490e541b7ddd0e"}, {"k": "B7", "n": 7, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "b407c2365cb4685b"}, {"k": "B8", "n": 8, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "2d473d4525b1f072"}, {"k": "B9", "n": 9, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "152740b2a2c6f619"}, {"k": "B10", "n": 10, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "d82c0d875510561a"}, {"k": "B11", "n": 11, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "3ac1f5ad6df27ad1"}, {"k": "B12", "n": 12, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "81def3235b12bddd"}, {"k": "B13", "n": 13, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "f6c9fb7da4cd86a2"}, {"k": "B14", "n": 14, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "dd338128d390dcd7"}, {"k": "B15", "n": 15, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "de12c3258c7d320d"}, {"k": "B16", "n": 16, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "7d3881ee959e6e3b"}, {"k": "B17", "n": 17, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "e3d5ccb10240f447"}, {"k": "B18", "n": 18, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "5fe58e9615b50411"}, {"k": "B19", "n": 19, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "dfc48a8b709c4e91"}, {"k": "B20", "n": 20, "t": "c", "o": ["ア", "イ", "ウ", "エ"], "p": 1, "h": "21d9f0de6615ce43"}], "pass": null}];
+const CHK="a117bf71c7681d8c", ST="fe_2026_r2_v1", PK="fe_2026_pass", TOT=5400, NOTE="本試験はIRT方式の評価点で合否が決まるため、正解数・正答率は評価点や合否に換算できません。苦手な問題の見つけ方としてお使いください。";
+let PASS="", ans={}, remain=TOT, running=false, tick=null;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+const norm=t=>t.normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+const numz=t=>{t=(t||"").normalize("NFKC").replace(/[,，\s]/g,"").replace(/^[△▲]/,"-").replace(/[^\d.\-]/g,"");return /^-?\d+(\.\d+)?$/.test(t)?String(Number(t)):""};
+try{const s=JSON.parse(localStorage.getItem(ST)||"{}"); ans=s.ans||{}; if(typeof s.remain==="number") remain=s.remain;}catch(e){}
+function save(){try{localStorage.setItem(ST,JSON.stringify({ans,remain}))}catch(e){}}
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+const ALL=SEC.flatMap(s=>s.q);
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function filled(q){const a=ans[q.k];if(q.t==="m")return !!a&&q.parts.every((_,i)=>a[i]);return !!a}
+function counts(){document.getElementById("cnt-S").textContent=ALL.filter(filled).length+"/"+ALL.length}
+function ovals(key,i,labels,cur){return labels.map(m=>`<button class="oval" aria-pressed="${cur===m}" data-k="${key}" data-i="${i}" data-m="${m}" aria-label="${m}">${m}</button>`).join("")}
+function render(){const el=document.getElementById("sheet");el.innerHTML="";
+  SEC.forEach(s=>{const box=document.createElement("div");box.className="sheet";let h=`<div class="blockhead"><span>${E(s.name)}</span><span>${s.full}点</span></div>`;
+    s.q.forEach(q=>{const a=ans[q.k];
+      if(q.t==="c"){h+=`<div class="row"><div class="qno">${q.n}</div><div class="ovals">${ovals(q.k,-1,q.o,a)}</div></div>`}
+      else if(q.t==="m"){h+=`<div class="it"><div class="lab">問${q.n}（${q.p}点）</div>`+q.parts.map((pt,i)=>`<div class="row" style="border:0;padding:3px 0"><div class="qno">${E(pt[0])}</div><div class="ovals">${ovals(q.k,i,pt[1],(a||[])[i])}</div></div>`).join("")+`</div>`}
+      else{h+=`<div class="it"><div class="lab">問${q.n}（${q.p}点）</div><div class="amt"><input class="num" inputmode="decimal" data-k="${q.k}" value="${E(a||"")}" aria-label="問${q.n}"> <span class="note" style="margin:0">${E(q.u||"")}</span></div></div>`}});
+    box.innerHTML=h;el.appendChild(box)})}
+document.getElementById("sheet").addEventListener("click",e=>{const b=e.target.closest(".oval");if(!b)return;const k=b.dataset.k,i=+b.dataset.i,m=b.dataset.m;
+  if(i<0){ans[k]=ans[k]===m?"":m}else{const a=ans[k]||[];a[i]=a[i]===m?"":m;ans[k]=a}
+  save();b.parentElement.querySelectorAll(".oval").forEach(o=>o.setAttribute("aria-pressed",(i<0?ans[k]:(ans[k]||[])[i])===o.dataset.m));counts()});
+document.getElementById("sheet").addEventListener("input",e=>{const t=e.target;if(t.dataset.k){ans[t.dataset.k]=t.value;save();counts()}});
+async function grade(){let pt=0,full=0;const per=[],wrong=[];
+  for(const s of SEC){let g=0,c=0;for(const q of s.q){const a=ans[q.k];const v=q.t==="c"?(a||""):q.t==="m"?(a||[]).slice(0,q.parts.length).map(x=>x||"").join(","):numz(a);
+      const ok=v!==""&&!/(^|,)(,|$)/.test(v)&&(await sha(PASS+"|2|"+q.k+"|"+v))===q.h;if(ok){g+=q.p;c++}else wrong.push(s.short+" 問"+q.n)}
+    per.push([s,g,c]);pt+=g;full+=s.full}
+  const res=per.map(([s,g,c])=>{const okS=s.pass==null?null:g>=s.pass;return `<div class="card"><h3>${E(s.name)}</h3><div class="big">${g}<small> / ${s.full}点（${c}/${s.q.length}問）</small></div>${okS==null?"":`<p class="note" style="color:${okS?'var(--ok)':'var(--ng)'}">基準 ${s.pass}点以上：${okS?'達成':'未達'}</p>`}</div>`}).join("");
+  document.getElementById("v-res").innerHTML=`<div class="summary">${res}</div><p class="note">${NOTE}</p>
+   <h2>まちがえた問題（${wrong.length}）</h2><div class="wrong">${wrong.map(w=>`<span><b>×</b> ${E(w)}</span>`).join("")||"<span>すべて正解です</span>"}</div>
+   <p class="note">正しい答えと解説は、本の解答・解説編で確認してください。この結果は本試験の合否を保証するものではありません。</p>`;show("res")}
+function show(v){["S","res"].forEach(x=>document.getElementById("tab-"+x).setAttribute("aria-selected",x===v));
+  document.getElementById("v-sheet").hidden=v==="res";document.getElementById("v-res").hidden=v!=="res";if(v!=="res")render();window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{t.dataset.v==="res"?grade():show(t.dataset.v)}));
+["grade","grade2"].forEach(x=>document.getElementById(x).addEventListener("click",grade));
+document.getElementById("tbtn").addEventListener("click",e=>{running=!running;e.target.textContent=running?"一時停止":"タイマー再開";
+  if(running)tick=setInterval(()=>{if(remain>0){remain--;document.getElementById("timer").textContent=fmt(remain);if(remain%10===0)save()}else{clearInterval(tick);running=false;e.target.textContent="時間終了"}},1000);else clearInterval(tick)});
+document.getElementById("clear").addEventListener("click",()=>document.getElementById("confirm").hidden=false);
+document.getElementById("cno").addEventListener("click",()=>document.getElementById("confirm").hidden=true);
+document.getElementById("cyes").addEventListener("click",()=>{ans={};remain=TOT;document.getElementById("timer").textContent=fmt(remain);save();document.getElementById("confirm").hidden=true;render();counts()});
+document.getElementById("timer").textContent=fmt(remain);
+async function unlock(p,quiet){const n=norm(p);if((await sha("check|"+n))===CHK){PASS=n;try{localStorage.setItem(PK,n)}catch(e){}
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;render();counts();return true}
+  if(!quiet)document.getElementById("pwmsg").textContent="合言葉がちがいます。本に書いてある文字をそのまま入れてください。";return false}
+document.getElementById("pwok").addEventListener("click",()=>unlock(document.getElementById("pw").value));
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(e.target.value)});
+(async()=>{let sp="";try{sp=localStorage.getItem(PK)||""}catch(e){}
+  if(!(sp&&await unlock(sp,true)))document.getElementById("gate").hidden=false})();
+</script></body></html>
