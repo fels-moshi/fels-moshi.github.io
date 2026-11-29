@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FP技能検定3級模試 第2回 解答・採点</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --sheet:#ffffff; --ink:#1f2633; --muted:#5f6878;
+  --omr:#1f3864; --omr-soft:#e8edf6; --rule:#d5ddea; --mark:#1f2633;
+  --ok:#1f7a55; --ok-soft:#e3f2ea; --ng:#b4342b; --ng-soft:#f8e3e1; --focus:#3b6fc4;
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-head:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-head);font-size:1.45rem;line-height:1.35;margin:0;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:var(--omr);font-weight:700}
+.lead{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+header{display:grid;gap:4px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:2px solid var(--omr)}
+.tab{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid var(--omr);background:var(--sheet);color:var(--omr);border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--omr);color:var(--sheet)}
+.tab small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700}
+.btn{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--omr);color:var(--sheet);border-color:var(--omr);font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.oval:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet{background:var(--sheet);border:1.5px solid var(--omr);border-radius:4px;margin-bottom:12px}
+.blockhead{display:flex;justify-content:space-between;gap:8px;background:var(--omr-soft);color:var(--omr);font-weight:700;font-size:.82rem;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--omr);text-align:right}
+.ovals{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oval{width:2.4em;height:1.7em;border-radius:50%;border:1.5px solid var(--omr);background:transparent;color:var(--omr);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.oval[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--sheet)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.card h3{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:.9rem;color:var(--muted);font-weight:400}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--f-head);font-size:1.1rem;margin:24px 0 8px}
+.wrong{display:flex;flex-wrap:wrap;gap:6px}
+.wrong span{font-size:.82rem;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.wrong b{color:var(--ng)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ng-soft);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.88rem}
+.howto{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto a{color:var(--omr)}
+footer{margin-top:32px;font-size:.78rem;color:var(--muted)}
+</style>
+<style>
+.it{padding:10px 12px;border-bottom:1px solid var(--rule)}
+.it:last-child{border-bottom:0}
+.it .lab{font-weight:700;color:var(--omr);font-size:.85rem}
+.it .tx{font-size:.82rem;color:var(--muted);margin:2px 0 6px}
+.jl{display:grid;grid-template-columns:1fr 6.5em 1fr 6.5em;gap:4px;margin:3px 0}
+.jh{font-size:.72rem;color:var(--muted)}
+select,input.num{font:inherit;font-size:.85rem;padding:5px 4px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet);color:var(--ink);min-width:0;width:100%}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.amt{display:flex;gap:6px;align-items:center}
+.amt input{max-width:12em}
+@media (max-width:480px){.jl{grid-template-columns:1fr 4.6em 1fr 4.6em;gap:3px}.jl select,.jl input.num{font-size:.74rem;padding:5px 2px}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">FP技能検定3級 独自模擬試験 3回分（フェルス模試制作部）</div>
+  <h1>第2回 解答・採点シート</h1>
+  <p class="lead">本の問題を見ながら、番号や記号をタップ（数値の問題は数字を入力）してください。「採点する」で、区分ごとの得点と、まちがえた問題が出ます。名前などの入力は不要で、解答はこの端末の中だけに残ります。</p>
+</header>
+<section id="gate" class="card" hidden style="margin-bottom:16px">
+  <h3>合言葉を入れてください</h3>
+  <p class="note" style="margin:0 0 8px">合言葉は、本書の「本書の使い方」（紙の本は「本書の構成と使い方」）のページに書いてあります。一度入れると、この端末では次から入力不要です。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pw" class="btn" style="flex:1;min-width:10em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉"><button class="btn primary" id="pwok">はじめる</button></div>
+  <p class="note" id="pwmsg" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-S" aria-selected="true" data-v="S">解答<small id="cnt-S">0/80</small></button>
+  <button class="tab" role="tab" id="tab-res" aria-selected="false" data-v="res">結果<small>採点</small></button>
+</div>
+<section id="v-sheet">
+  <div class="bar">
+    <div><span class="timer" id="timer">1:30:00</span> <span class="note" style="display:inline">残り時間（学科90分。実技（資産設計提案業務）は60分）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="tbtn">タイマー開始</button><button class="btn primary" id="grade">採点する</button></div>
+  </div>
+  <div class="howto">使い方<ol><li>選んだ番号・記号をタップします（もう一度タップで取り消し）。</li><li>数値の問題は数字だけを入れます（カンマ・単位は不要）。</li><li>紙に書きたい方は<a href="answer-sheet-r2.pdf">印刷用の解答用紙（PDF）</a>をお使いください。</li></ol></div>
+  <div id="sheet"></div>
+  <div class="bar"><button class="btn" id="clear">この回の解答をすべて消す</button><button class="btn primary" id="grade2">採点する</button></div>
+  <div id="confirm" hidden class="confirm">この回の解答をすべて消します。よろしいですか？ <button class="btn" id="cyes">消す</button><button class="btn" id="cno">やめる</button></div>
+</section>
+<section id="v-res" hidden></section>
+</div>
+<footer>本模擬試験は日本FP協会・きんざいが発行・監修・公認するものではありません。 © フェルス模試制作部</footer>
+</div>
+<script>
+const SEC=[{"name": "学科", "short": "学科", "full": 60, "q": [{"k": "学科1", "n": 1, "t": "c", "o": ["1", "2"], "p": 1, "h": "9bb0bdae7ac2abba"}, {"k": "学科2", "n": 2, "t": "c", "o": ["1", "2"], "p": 1, "h": "b2fd5dfa561c1c85"}, {"k": "学科3", "n": 3, "t": "c", "o": ["1", "2"], "p": 1, "h": "fdd97fab332181c8"}, {"k": "学科4", "n": 4, "t": "c", "o": ["1", "2"], "p": 1, "h": "468b44b1efb165ea"}, {"k": "学科5", "n": 5, "t": "c", "o": ["1", "2"], "p": 1, "h": "2bad9c6fe6768d61"}, {"k": "学科6", "n": 6, "t": "c", "o": ["1", "2"], "p": 1, "h": "3b457545b5139a42"}, {"k": "学科7", "n": 7, "t": "c", "o": ["1", "2"], "p": 1, "h": "0aa0f74bb68fe24c"}, {"k": "学科8", "n": 8, "t": "c", "o": ["1", "2"], "p": 1, "h": "9977f31241d2741d"}, {"k": "学科9", "n": 9, "t": "c", "o": ["1", "2"], "p": 1, "h": "7d6be3c6a701efa4"}, {"k": "学科10", "n": 10, "t": "c", "o": ["1", "2"], "p": 1, "h": "ec08fe371ece5d88"}, {"k": "学科11", "n": 11, "t": "c", "o": ["1", "2"], "p": 1, "h": "3d4fac53c99a2738"}, {"k": "学科12", "n": 12, "t": "c", "o": ["1", "2"], "p": 1, "h": "09a18130d18e404d"}, {"k": "学科13", "n": 13, "t": "c", "o": ["1", "2"], "p": 1, "h": "cb6e24f204f5a6e3"}, {"k": "学科14", "n": 14, "t": "c", "o": ["1", "2"], "p": 1, "h": "5cf5aefc9822c879"}, {"k": "学科15", "n": 15, "t": "c", "o": ["1", "2"], "p": 1, "h": "8a5f65277f094410"}, {"k": "学科16", "n": 16, "t": "c", "o": ["1", "2"], "p": 1, "h": "ea6d9903e639b7b0"}, {"k": "学科17", "n": 17, "t": "c", "o": ["1", "2"], "p": 1, "h": "16b56a1b9ba852b3"}, {"k": "学科18", "n": 18, "t": "c", "o": ["1", "2"], "p": 1, "h": "631b65451beedc73"}, {"k": "学科19", "n": 19, "t": "c", "o": ["1", "2"], "p": 1, "h": "a3d71f3bb9457082"}, {"k": "学科20", "n": 20, "t": "c", "o": ["1", "2"], "p": 1, "h": "933b75a6445a3dd7"}, {"k": "学科21", "n": 21, "t": "c", "o": ["1", "2"], "p": 1, "h": "5e928266ef156be7"}, {"k": "学科22", "n": 22, "t": "c", "o": ["1", "2"], "p": 1, "h": "d0f3e82d10c21efd"}, {"k": "学科23", "n": 23, "t": "c", "o": ["1", "2"], "p": 1, "h": "8d01a2a4b5bc4f6e"}, {"k": "学科24", "n": 24, "t": "c", "o": ["1", "2"], "p": 1, "h": "b527714e4ab76453"}, {"k": "学科25", "n": 25, "t": "c", "o": ["1", "2"], "p": 1, "h": "2e8b570df81c28e3"}, {"k": "学科26", "n": 26, "t": "c", "o": ["1", "2"], "p": 1, "h": "d7d3ef1f672f2f90"}, {"k": "学科27", "n": 27, "t": "c", "o": ["1", "2"], "p": 1, "h": "d2283cd1439b6819"}, {"k": "学科28", "n": 28, "t": "c", "o": ["1", "2"], "p": 1, "h": "8a68cb07f58175b6"}, {"k": "学科29", "n": 29, "t": "c", "o": ["1", "2"], "p": 1, "h": "35bd102f728ea67d"}, {"k": "学科30", "n": 30, "t": "c", "o": ["1", "2"], "p": 1, "h": "98a029a99ddf082c"}, {"k": "学科31", "n": 31, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "f52a89fce2c14dc4"}, {"k": "学科32", "n": 32, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "528a5c994c1b8b00"}, {"k": "学科33", "n": 33, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "59aad0f0e1236442"}, {"k": "学科34", "n": 34, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "a13a2c2fb3c552e0"}, {"k": "学科35", "n": 35, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "024d192e5eb79e7a"}, {"k": "学科36", "n": 36, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "ad3a48f0253be6b2"}, {"k": "学科37", "n": 37, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "ef0eb65a4edba899"}, {"k": "学科38", "n": 38, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "31fcb83cb70e4fd7"}, {"k": "学科39", "n": 39, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "e5f29610f5cf11f1"}, {"k": "学科40", "n": 40, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "73915ca80eb4b670"}, {"k": "学科41", "n": 41, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "5a9742cb04d5e6f5"}, {"k": "学科42", "n": 42, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "841fc06a1494248b"}, {"k": "学科43", "n": 43, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "43b2c76139de6a5b"}, {"k": "学科44", "n": 44, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "2f610cba4a451264"}, {"k": "学科45", "n": 45, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "d06939fb4b8e3500"}, {"k": "学科46", "n": 46, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "adbdee0735737e0e"}, {"k": "学科47", "n": 47, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "243e864bac2b1e94"}, {"k": "学科48", "n": 48, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "0e501b5ec9079bce"}, {"k": "学科49", "n": 49, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "e73d3872332e64d9"}, {"k": "学科50", "n": 50, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "bf45cc8ba33e2a0a"}, {"k": "学科51", "n": 51, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "c31bf5879cefaa04"}, {"k": "学科52", "n": 52, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "02e8e6ed500d7797"}, {"k": "学科53", "n": 53, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "b37b0849b7918463"}, {"k": "学科54", "n": 54, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "ec929dca90135ff0"}, {"k": "学科55", "n": 55, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "6fb1d7b0228b20e3"}, {"k": "学科56", "n": 56, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "de4851f6289a5010"}, {"k": "学科57", "n": 57, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "93bd48b656f6b562"}, {"k": "学科58", "n": 58, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "afb5171b142f8b32"}, {"k": "学科59", "n": 59, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "90760fdde1c29fa8"}, {"k": "学科60", "n": 60, "t": "c", "o": ["1", "2", "3"], "p": 1, "h": "37c8a87e7ba1a9af"}], "pass": 36}, {"name": "実技（資産設計提案業務）", "short": "実技", "full": 100, "q": [{"k": "実技1", "n": 1, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "89db811d9f1ccfb1"}, {"k": "実技2", "n": 2, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "d032a2d8ecca3c9d"}, {"k": "実技3", "n": 3, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "18b8d5b28fd0640e"}, {"k": "実技4", "n": 4, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "17a1ef4fc4433c3f"}, {"k": "実技5", "n": 5, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "8824e8020233fc7f"}, {"k": "実技6", "n": 6, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "500cfe75fcd15ab1"}, {"k": "実技7", "n": 7, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "dc5656cac6b681a0"}, {"k": "実技8", "n": 8, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "653c2322de7d65b8"}, {"k": "実技9", "n": 9, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "46e08ca7bb187757"}, {"k": "実技10", "n": 10, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "9fa4db0c7c04b319"}, {"k": "実技11", "n": 11, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "4829546b7fb9c132"}, {"k": "実技12", "n": 12, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "1b07eff7cc6300fe"}, {"k": "実技13", "n": 13, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "caaf1122dcbb44da"}, {"k": "実技14", "n": 14, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "f1f031c4f326d0da"}, {"k": "実技15", "n": 15, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "b95bf2faac6cb128"}, {"k": "実技16", "n": 16, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "9a5bb189f06dcda1"}, {"k": "実技17", "n": 17, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "f206df8f47aab4ad"}, {"k": "実技18", "n": 18, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "1beafcdef89f2653"}, {"k": "実技19", "n": 19, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "2d3bca3583d454d9"}, {"k": "実技20", "n": 20, "t": "c", "o": ["1", "2", "3"], "p": 5, "h": "230c49f6973d0661"}], "pass": 60}];
+const CHK="76d6577d7c5d17a1", ST="fp3_2026_r2_v1", PK="fp3_2026_pass", TOT=5400, NOTE="実技の数値問題は、数字だけで採点します（単位は不要）。";
+let PASS="", ans={}, remain=TOT, running=false, tick=null;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+const norm=t=>t.normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+const numz=t=>{t=(t||"").normalize("NFKC").replace(/[,，\s]/g,"").replace(/^[△▲]/,"-").replace(/[^\d.\-]/g,"");return /^-?\d+(\.\d+)?$/.test(t)?String(Number(t)):""};
+try{const s=JSON.parse(localStorage.getItem(ST)||"{}"); ans=s.ans||{}; if(typeof s.remain==="number") remain=s.remain;}catch(e){}
+function save(){try{localStorage.setItem(ST,JSON.stringify({ans,remain}))}catch(e){}}
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+const ALL=SEC.flatMap(s=>s.q);
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function filled(q){const a=ans[q.k];if(q.t==="m")return !!a&&q.parts.every((_,i)=>a[i]);return !!a}
+function counts(){document.getElementById("cnt-S").textContent=ALL.filter(filled).length+"/"+ALL.length}
+function ovals(key,i,labels,cur){return labels.map(m=>`<button class="oval" aria-pressed="${cur===m}" data-k="${key}" data-i="${i}" data-m="${m}" aria-label="${m}">${m}</button>`).join("")}
+function render(){const el=document.getElementById("sheet");el.innerHTML="";
+  SEC.forEach(s=>{const box=document.createElement("div");box.className="sheet";let h=`<div class="blockhead"><span>${E(s.name)}</span><span>${s.full}点</span></div>`;
+    s.q.forEach(q=>{const a=ans[q.k];
+      if(q.t==="c"){h+=`<div class="row"><div class="qno">${q.n}</div><div class="ovals">${ovals(q.k,-1,q.o,a)}</div></div>`}
+      else if(q.t==="m"){h+=`<div class="it"><div class="lab">問${q.n}（${q.p}点）</div>`+q.parts.map((pt,i)=>`<div class="row" style="border:0;padding:3px 0"><div class="qno">${E(pt[0])}</div><div class="ovals">${ovals(q.k,i,pt[1],(a||[])[i])}</div></div>`).join("")+`</div>`}
+      else{h+=`<div class="it"><div class="lab">問${q.n}（${q.p}点）</div><div class="amt"><input class="num" inputmode="decimal" data-k="${q.k}" value="${E(a||"")}" aria-label="問${q.n}"> <span class="note" style="margin:0">${E(q.u||"")}</span></div></div>`}});
+    box.innerHTML=h;el.appendChild(box)})}
+document.getElementById("sheet").addEventListener("click",e=>{const b=e.target.closest(".oval");if(!b)return;const k=b.dataset.k,i=+b.dataset.i,m=b.dataset.m;
+  if(i<0){ans[k]=ans[k]===m?"":m}else{const a=ans[k]||[];a[i]=a[i]===m?"":m;ans[k]=a}
+  save();b.parentElement.querySelectorAll(".oval").forEach(o=>o.setAttribute("aria-pressed",(i<0?ans[k]:(ans[k]||[])[i])===o.dataset.m));counts()});
+document.getElementById("sheet").addEventListener("input",e=>{const t=e.target;if(t.dataset.k){ans[t.dataset.k]=t.value;save();counts()}});
+async function grade(){let pt=0,full=0;const per=[],wrong=[];
+  for(const s of SEC){let g=0,c=0;for(const q of s.q){const a=ans[q.k];const v=q.t==="c"?(a||""):q.t==="m"?(a||[]).slice(0,q.parts.length).map(x=>x||"").join(","):numz(a);
+      const ok=v!==""&&!/(^|,)(,|$)/.test(v)&&(await sha(PASS+"|2|"+q.k+"|"+v))===q.h;if(ok){g+=q.p;c++}else wrong.push(s.short+" 問"+q.n)}
+    per.push([s,g,c]);pt+=g;full+=s.full}
+  const res=per.map(([s,g,c])=>{const okS=s.pass==null?null:g>=s.pass;return `<div class="card"><h3>${E(s.name)}</h3><div class="big">${g}<small> / ${s.full}点（${c}/${s.q.length}問）</small></div>${okS==null?"":`<p class="note" style="color:${okS?'var(--ok)':'var(--ng)'}">基準 ${s.pass}点以上：${okS?'達成':'未達'}</p>`}</div>`}).join("");
+  document.getElementById("v-res").innerHTML=`<div class="summary">${res}</div><p class="note">${NOTE}</p>
+   <h2>まちがえた問題（${wrong.length}）</h2><div class="wrong">${wrong.map(w=>`<span><b>×</b> ${E(w)}</span>`).join("")||"<span>すべて正解です</span>"}</div>
+   <p class="note">正しい答えと解説は、本の解答・解説編で確認してください。この結果は本試験の合否を保証するものではありません。</p>`;show("res")}
+function show(v){["S","res"].forEach(x=>document.getElementById("tab-"+x).setAttribute("aria-selected",x===v));
+  document.getElementById("v-sheet").hidden=v==="res";document.getElementById("v-res").hidden=v!=="res";if(v!=="res")render();window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{t.dataset.v==="res"?grade():show(t.dataset.v)}));
+["grade","grade2"].forEach(x=>document.getElementById(x).addEventListener("click",grade));
+document.getElementById("tbtn").addEventListener("click",e=>{running=!running;e.target.textContent=running?"一時停止":"タイマー再開";
+  if(running)tick=setInterval(()=>{if(remain>0){remain--;document.getElementById("timer").textContent=fmt(remain);if(remain%10===0)save()}else{clearInterval(tick);running=false;e.target.textContent="時間終了"}},1000);else clearInterval(tick)});
+document.getElementById("clear").addEventListener("click",()=>document.getElementById("confirm").hidden=false);
+document.getElementById("cno").addEventListener("click",()=>document.getElementById("confirm").hidden=true);
+document.getElementById("cyes").addEventListener("click",()=>{ans={};remain=TOT;document.getElementById("timer").textContent=fmt(remain);save();document.getElementById("confirm").hidden=true;render();counts()});
+document.getElementById("timer").textContent=fmt(remain);
+async function unlock(p,quiet){const n=norm(p);if((await sha("check|"+n))===CHK){PASS=n;try{localStorage.setItem(PK,n)}catch(e){}
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;render();counts();return true}
+  if(!quiet)document.getElementById("pwmsg").textContent="合言葉がちがいます。本に書いてある文字をそのまま入れてください。";return false}
+document.getElementById("pwok").addEventListener("click",()=>unlock(document.getElementById("pw").value));
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(e.target.value)});
+(async()=>{let sp="";try{sp=localStorage.getItem(PK)||""}catch(e){}
+  if(!(sp&&await unlock(sp,true)))document.getElementById("gate").hidden=false})();
+</script></body></html>
