@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日商簿記3級模試 第2回 解答・採点</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --sheet:#ffffff; --ink:#1f2633; --muted:#5f6878;
+  --omr:#1f3864; --omr-soft:#e8edf6; --rule:#d5ddea; --mark:#1f2633;
+  --ok:#1f7a55; --ok-soft:#e3f2ea; --ng:#b4342b; --ng-soft:#f8e3e1; --focus:#3b6fc4;
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-head:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-head);font-size:1.45rem;line-height:1.35;margin:0;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:var(--omr);font-weight:700}
+.lead{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+header{display:grid;gap:4px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:2px solid var(--omr)}
+.tab{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid var(--omr);background:var(--sheet);color:var(--omr);border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--omr);color:var(--sheet)}
+.tab small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700}
+.btn{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--omr);color:var(--sheet);border-color:var(--omr);font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.oval:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet{background:var(--sheet);border:1.5px solid var(--omr);border-radius:4px;margin-bottom:12px}
+.blockhead{display:flex;justify-content:space-between;gap:8px;background:var(--omr-soft);color:var(--omr);font-weight:700;font-size:.82rem;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--omr);text-align:right}
+.ovals{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oval{width:2.4em;height:1.7em;border-radius:50%;border:1.5px solid var(--omr);background:transparent;color:var(--omr);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.oval[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--sheet)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.card h3{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:.9rem;color:var(--muted);font-weight:400}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--f-head);font-size:1.1rem;margin:24px 0 8px}
+.wrong{display:flex;flex-wrap:wrap;gap:6px}
+.wrong span{font-size:.82rem;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.wrong b{color:var(--ng)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ng-soft);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.88rem}
+.howto{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto a{color:var(--omr)}
+footer{margin-top:32px;font-size:.78rem;color:var(--muted)}
+</style>
+<style>
+.it{padding:10px 12px;border-bottom:1px solid var(--rule)}
+.it:last-child{border-bottom:0}
+.it .lab{font-weight:700;color:var(--omr);font-size:.85rem}
+.it .tx{font-size:.82rem;color:var(--muted);margin:2px 0 6px}
+.jl{display:grid;grid-template-columns:1fr 6.5em 1fr 6.5em;gap:4px;margin:3px 0}
+.jh{font-size:.72rem;color:var(--muted)}
+select,input.num{font:inherit;font-size:.85rem;padding:5px 4px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet);color:var(--ink);min-width:0;width:100%}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.amt{display:flex;gap:6px;align-items:center}
+.amt input{max-width:12em}
+@media (max-width:480px){.jl{grid-template-columns:1fr 4.6em 1fr 4.6em;gap:3px}.jl select,.jl input.num{font-size:.74rem;padding:5px 2px}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">日商簿記3級 オリジナル模擬試験 全3回（フェルス模試制作部）</div>
+  <h1>第2回 解答・採点シート</h1>
+  <p class="lead">本の問題を見ながら、仕訳は勘定科目を選んで金額を、金額の問題は数字を入れてください。「採点する」で、大問ごとの得点と、まちがえた設問が出ます。名前などの入力は不要で、解答はこの端末の中だけに残ります。</p>
+</header>
+<section id="gate" class="card" hidden style="margin-bottom:16px">
+  <h3>合言葉を入れてください</h3>
+  <p class="note" style="margin:0 0 8px">合言葉は、本書の「本書の使い方」（紙の本は「本書の構成と使い方」）のページに書いてあります。一度入れると、この端末では次から入力不要です。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pw" class="btn" style="flex:1;min-width:10em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉"><button class="btn primary" id="pwok">はじめる</button></div>
+  <p class="note" id="pwmsg" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-S" aria-selected="true" data-v="S">解答<small id="cnt-S">0/40</small></button>
+  <button class="tab" role="tab" id="tab-res" aria-selected="false" data-v="res">結果<small>採点</small></button>
+</div>
+<section id="v-sheet">
+  <div class="bar">
+    <div><span class="timer" id="timer">1:00:00</span> <span class="note" style="display:inline">残り時間（本番と同じ60分）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="tbtn">タイマー開始</button><button class="btn primary" id="grade">採点する</button></div>
+  </div>
+  <div class="howto">使い方<ol><li>仕訳は、借方・貸方の勘定科目を選び、金額を入れます（1行に1組。使わない行は空欄のまま）。同じ側の同じ科目は1行にまとめても分けても採点できます。</li><li>金額の問題は数字だけを入れます（カンマ・円は不要。マイナス・不利差異は「-」または「△」）。</li><li>紙に書きたい方は<a href="answer-sheet-r2.pdf">印刷用の答案用紙（PDF）</a>をお使いください。</li></ol></div>
+  <div id="sheet"></div>
+  <div class="bar"><button class="btn" id="clear">この回の解答をすべて消す</button><button class="btn primary" id="grade2">採点する</button></div>
+  <div id="confirm" hidden class="confirm">この回の解答をすべて消します。よろしいですか？ <button class="btn" id="cyes">消す</button><button class="btn" id="cno">やめる</button></div>
+</section>
+<section id="v-res" hidden></section>
+</div>
+<footer>本模擬試験は日本商工会議所・各地商工会議所が発行・監修・公認するものではありません。 © フェルス模試制作部</footer>
+</div>
+<script>
+const DM=[{"no": 1, "title": "商業簿記の仕訳", "pt": 45, "items": [{"id": "Q1-01", "t": "j", "tx": "販売のつど売上原価へ振り替える方法を用いる。収納用品を155個、単価2360円で仕入れ、代金は普通預金から振り込んだ。", "p": 3, "acc": ["商品", "普通預金", "現金", "売掛金", "買掛金", "売上"], "rows": 3, "h": "cb11ff99a8cbb1cb"}, {"id": "Q1-02", "t": "j", "tx": "前期首に取得した備品（取得額963000円）を定率法30％で償却している。当期末2年目の償却を間接法で記帳する。前期は1年分償却済み。", "p": 3, "acc": ["備品減価償却累計額", "普通預金", "現金", "売掛金", "買掛金", "減価償却費"], "rows": 3, "h": "74de3f3926f597cf"}, {"id": "Q1-03", "t": "j", "tx": "期首に陳列棚（取得額582600円、累計額466080円）を廃棄し、廃棄費用13420円を現金で払った。間接法。", "p": 3, "acc": ["備品", "現金", "普通預金", "売掛金", "備品減価償却累計額", "固定資産除却損"], "rows": 3, "h": "87e83e9e539e892b"}, {"id": "Q1-04", "t": "j", "tx": "売掛先と、売掛金486300円のうち287400円を電子記録債権へ変更し、残額は普通預金に振り込むことで合意した。発生記録・入金ともに本日完了。", "p": 3, "acc": ["現金", "買掛金", "売上", "電子記録債権", "普通預金", "売掛金"], "rows": 3, "h": "6df59038354d3720"}, {"id": "Q1-05", "t": "j", "tx": "先週税込151690円で掛け仕入れした文具のうち本体価格32730円分を返品した。税率10％、税抜方式、三分法。", "p": 3, "acc": ["現金", "売掛金", "買掛金", "仕入", "仮払消費税", "普通預金"], "rows": 3, "h": "9e99f7425a975b6e"}, {"id": "Q1-06", "t": "j", "tx": "普通預金に匿名の振込91370円があり仮受金としていた。得意先の売掛金回収89200円と、次回注文の前受金2170円であると判明。", "p": 3, "acc": ["買掛金", "仮受金", "売掛金", "前受金", "普通預金", "現金"], "rows": 3, "h": "f447974134f25191"}, {"id": "Q1-07", "t": "j", "tx": "営業用車両を1327000円で購入し、購入時の輸送費33800円とあわせて代金は翌月払いとした。", "p": 3, "acc": ["車両運搬具", "未払金", "普通預金", "現金", "売掛金", "買掛金"], "rows": 3, "h": "695ea04dec9b9ab2"}, {"id": "Q1-08", "t": "j", "tx": "現金過不足勘定の借方残高1530円の原因は、現金で支払った消耗品費2480円と現金で受け取った受取利息950円のいずれも未記帳であったことと判明した。両者の訂正仕訳をまとめて行う。", "p": 3, "acc": ["現金過不足", "受取利息", "普通預金", "現金", "売掛金", "消耗品費"], "rows": 3, "h": "4c871a117f9ac6c9"}, {"id": "Q1-09", "t": "j", "tx": "決算で貸付金714000円、年利3％について2か月分の利息が未収と判明。月割計算。", "p": 3, "acc": ["普通預金", "現金", "売掛金", "買掛金", "未収利息", "受取利息"], "rows": 3, "h": "3a4c05d51cc7d96d"}, {"id": "Q1-10", "t": "j", "tx": "前期貸倒処理済みの債権について債務者が61480円を振り込んだ。振込手数料870円は当社負担で差引入金された。", "p": 3, "acc": ["現金", "売掛金", "買掛金", "普通預金", "支払手数料", "償却債権取立益"], "rows": 3, "h": "6fe11056bd5e49b7"}, {"id": "Q1-11", "t": "j", "tx": "資材置場の今月分地代43720円を現金で支払った。", "p": 3, "acc": ["買掛金", "売上", "支払地代", "現金", "普通預金", "売掛金"], "rows": 3, "h": "e1be9a871302782c"}, {"id": "Q1-12", "t": "j", "tx": "株主総会決議により計上済みの未払配当金163000円を普通預金から支払った。会社負担の振込手数料1430円も同口座から支払った。源泉税は考慮しない。", "p": 3, "acc": ["買掛金", "未払配当金", "支払手数料", "普通預金", "現金", "売掛金"], "rows": 3, "h": "dacef4e391ee967c"}, {"id": "Q1-13", "t": "j", "tx": "前期末に未払利息として記帳した11538円と当期発生分7642円を普通預金から支払った。借入元本の返済はない。", "p": 3, "acc": ["未払利息", "支払利息", "普通預金", "現金", "売掛金", "買掛金"], "rows": 3, "h": "20b0603e4c62c4d3"}, {"id": "Q1-14", "t": "j", "tx": "期末未使用の収入印紙8370円がある。購入時に全額租税公課とした。", "p": 3, "acc": ["租税公課", "普通預金", "現金", "売掛金", "買掛金", "貯蔵品"], "rows": 3, "h": "1e86c95a912a6626"}, {"id": "Q1-15", "t": "j", "tx": "クレジットカード決済による売上に関する決済会社への債権146940円が全額普通預金へ着金した。売上・手数料は処理済み。", "p": 3, "acc": ["現金", "売掛金", "買掛金", "売上", "普通預金", "クレジット売掛金"], "rows": 3, "h": "e49c163b4e9a5d01"}]}, {"no": 2, "title": "補助簿・帳簿記入", "pt": 25, "items": [{"id": "Q2-01", "t": "a", "tx": "霧丘商事 借方合計（繰越含む）", "p": 2, "h": "ba66817d2254c9b2"}, {"id": "Q2-02", "t": "a", "tx": "霧丘商事 貸方取引合計", "p": 2, "h": "a1733e6f239222a8"}, {"id": "Q2-03", "t": "a", "tx": "霧丘商事 次月繰越", "p": 2, "h": "b9ae8d69e3695d27"}, {"id": "Q2-04", "t": "a", "tx": "朱野商店 次月繰越", "p": 2, "h": "428883c06dfa8aae"}, {"id": "Q2-05", "t": "a", "tx": "売掛金総勘定元帳 次月繰越", "p": 2, "h": "f246f8385e1029a0"}, {"id": "Q2-06", "t": "a", "tx": "A当期償却額", "p": 3, "h": "a26a5bfe665c3dfc"}, {"id": "Q2-07", "t": "a", "tx": "B当期償却額", "p": 3, "h": "4a8bf246d55f8402"}, {"id": "Q2-08", "t": "a", "tx": "当期償却額合計", "p": 3, "h": "285c9b5bb73eccb8"}, {"id": "Q2-09", "t": "a", "tx": "A期末帳簿価額", "p": 3, "h": "45348067b518c54c"}, {"id": "Q2-10", "t": "a", "tx": "B期末帳簿価額", "p": 3, "h": "1c5ff8b122c885d5"}]}, {"no": 3, "title": "決算整理と財務諸表", "pt": 30, "items": [{"id": "Q3-01", "t": "a", "tx": "売上高", "p": 2, "h": "ce27251c48425293"}, {"id": "Q3-02", "t": "a", "tx": "売上原価", "p": 2, "h": "f6bc998fba35c539"}, {"id": "Q3-03", "t": "a", "tx": "売上総利益", "p": 2, "h": "031f158c15bb2fa8"}, {"id": "Q3-04", "t": "a", "tx": "給料", "p": 2, "h": "6cc29d9f2a0ee664"}, {"id": "Q3-05", "t": "a", "tx": "保険料", "p": 2, "h": "b462025811618c10"}, {"id": "Q3-06", "t": "a", "tx": "減価償却費", "p": 2, "h": "5f2fb2eff1e8e8c3"}, {"id": "Q3-07", "t": "a", "tx": "貸倒引当金繰入", "p": 2, "h": "8764476d532fe641"}, {"id": "Q3-08", "t": "a", "tx": "当期純利益", "p": 2, "h": "e0220e87414a3d71"}, {"id": "Q3-09", "t": "a", "tx": "普通預金", "p": 2, "h": "1449d9ed404ab0ae"}, {"id": "Q3-10", "t": "a", "tx": "売掛金", "p": 2, "h": "ccfc81d03ce3b79c"}, {"id": "Q3-11", "t": "a", "tx": "貸倒引当金", "p": 2, "h": "e10bb7a0e55f87bb"}, {"id": "Q3-12", "t": "a", "tx": "商品", "p": 2, "h": "3bbaebc13225f53c"}, {"id": "Q3-13", "t": "a", "tx": "備品純額", "p": 2, "h": "3f157ac400615cc5"}, {"id": "Q3-14", "t": "a", "tx": "繰越利益剰余金", "p": 2, "h": "e235ca492f67e6e1"}, {"id": "Q3-15", "t": "a", "tx": "資産合計", "p": 2, "h": "f7a7fff53c92cc9a"}]}];
+const CHK="823468e9af342fd7", ST="boki3_2027_r2_v1", PK="boki3_2027_pass", TOT=3600, PASSPT=70;
+let PASS="", ans={}, remain=TOT, running=false, tick=null;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+const norm=t=>t.normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+const numz=t=>{t=(t||"").normalize("NFKC").replace(/[,，円\s]/g,"").replace(/^[△▲]/,"-");return /^-?\d+(\.\d+)?$/.test(t)?String(Number(t)):""};
+try{const s=JSON.parse(localStorage.getItem(ST)||"{}"); ans=s.ans||{}; if(typeof s.remain==="number") remain=s.remain;}catch(e){}
+function save(){try{localStorage.setItem(ST,JSON.stringify({ans,remain}))}catch(e){}}
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+const ALL=DM.flatMap(d=>d.items);
+function filled(it){const a=ans[it.id];if(!a)return false;return it.t==="j"?a.some(r=>r[0]||r[2]):!!a}
+function counts(){document.getElementById("cnt-S").textContent=ALL.filter(filled).length+"/"+ALL.length}
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function render(){
+  const el=document.getElementById("sheet"); el.innerHTML="";
+  DM.forEach(d=>{const box=document.createElement("div");box.className="sheet";
+    let h=`<div class="blockhead"><span>第${d.no}問　${E(d.title)}</span><span>${d.pt}点</span></div>`;
+    d.items.forEach(it=>{h+=`<div class="it"><div class="lab">${E(it.id)}（${it.p}点）</div><div class="tx">${E(it.tx)}</div>`;
+      if(it.t==="j"){const a=ans[it.id]||[];const opt=v=>`<option value=""></option>`+it.acc.map(x=>`<option${x===v?" selected":""}>${E(x)}</option>`).join("");
+        h+=`<div class="jl"><span class="jh">借方科目</span><span class="jh">金額</span><span class="jh cr">貸方科目</span><span class="jh cr">金額</span></div>`;
+        for(let i=0;i<it.rows;i++){const r=a[i]||["","","",""];h+=`<div class="jl" data-id="${it.id}" data-i="${i}"><select data-k="0" aria-label="借方科目${i+1}">${opt(r[0])}</select><input class="num" inputmode="numeric" data-k="1" value="${E(r[1])}" aria-label="借方金額${i+1}"><select data-k="2" aria-label="貸方科目${i+1}">${opt(r[2])}</select><input class="num" inputmode="numeric" data-k="3" value="${E(r[3])}" aria-label="貸方金額${i+1}"></div>`}
+      }else{h+=`<div class="amt"><input class="num" inputmode="numeric" data-id="${it.id}" value="${E(ans[it.id]||"")}" aria-label="${E(it.tx)}"></div>`}
+      h+=`</div>`});
+    box.innerHTML=h;el.appendChild(box)});
+}
+document.getElementById("sheet").addEventListener("input",e=>{const t=e.target;const jl=t.closest(".jl[data-id]");
+  if(jl){const id=jl.dataset.id,i=+jl.dataset.i;const a=ans[id]||[];while(a.length<=i)a.push(["","","",""]);a[i][+t.dataset.k]=t.value;ans[id]=a}
+  else if(t.dataset.id){ans[t.dataset.id]=t.value} save();counts()});
+function canon(rows){const D={},C={};for(const r of rows||[]){const da=numz(r[1]),ca=numz(r[3]);if(r[0]&&da)D[r[0]]=(D[r[0]]||0)+Number(da);if(r[2]&&ca)C[r[2]]=(C[r[2]]||0)+Number(ca)}
+  const f=o=>Object.keys(o).sort().map(k=>k+"="+o[k]).join(",");return "D:"+f(D)+"|C:"+f(C)}
+async function grade(){
+  let pt=0;const per=[],wrong=[];
+  for(const d of DM){let s=0;for(const it of d.items){const v=it.t==="j"?canon(ans[it.id]):numz(ans[it.id]);const ok=v!==""&&(await sha(PASS+"|2|"+it.id+"|"+v))===it.h;if(ok)s+=it.p;else wrong.push(it.id)}per.push([d,s]);pt+=s}
+  const ok=pt>=PASSPT;
+  document.getElementById("v-res").innerHTML=`<div class="summary"><div class="card"><h3>合計</h3><div class="big">${pt}<small> / 100点</small></div>
+   <p class="note" style="font-weight:700;color:${ok?'var(--ok)':'var(--ng)'}">${ok?'合格基準（70点以上）に達しています':'合格基準（70点以上）に届いていません'}</p></div>
+   ${per.map(([d,s])=>`<div class="card"><h3>第${d.no}問　${E(d.title)}</h3><div class="big">${s}<small> / ${d.pt}点</small></div></div>`).join("")}</div>
+   <h2>まちがえた設問（${wrong.length}）</h2><div class="wrong">${wrong.map(w=>`<span><b>×</b> ${E(w)}</span>`).join("")||"<span>すべて正解です</span>"}</div>
+   <p class="note">採点は設問ごとの正誤だけで行います（部分点なし）。正しい答えと解説は、本の解答・解説編で確認してください。この結果は本試験の合否を保証するものではありません。</p>`;
+  show("res")}
+function show(v){["S","res"].forEach(x=>document.getElementById("tab-"+x).setAttribute("aria-selected",x===v));
+  document.getElementById("v-sheet").hidden=v==="res";document.getElementById("v-res").hidden=v!=="res";if(v!=="res")render();window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{t.dataset.v==="res"?grade():show(t.dataset.v)}));
+["grade","grade2"].forEach(x=>document.getElementById(x).addEventListener("click",grade));
+document.getElementById("tbtn").addEventListener("click",e=>{running=!running;e.target.textContent=running?"一時停止":"タイマー再開";
+  if(running)tick=setInterval(()=>{if(remain>0){remain--;document.getElementById("timer").textContent=fmt(remain);if(remain%10===0)save()}else{clearInterval(tick);running=false;e.target.textContent="時間終了"}},1000);else clearInterval(tick)});
+document.getElementById("clear").addEventListener("click",()=>document.getElementById("confirm").hidden=false);
+document.getElementById("cno").addEventListener("click",()=>document.getElementById("confirm").hidden=true);
+document.getElementById("cyes").addEventListener("click",()=>{ans={};remain=TOT;document.getElementById("timer").textContent=fmt(remain);save();document.getElementById("confirm").hidden=true;render();counts()});
+document.getElementById("timer").textContent=fmt(remain);
+async function unlock(p,quiet){const n=norm(p);if((await sha("check|"+n))===CHK){PASS=n;try{localStorage.setItem(PK,n)}catch(e){}
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;render();counts();return true}
+  if(!quiet)document.getElementById("pwmsg").textContent="合言葉がちがいます。本に書いてある文字をそのまま入れてください。";return false}
+document.getElementById("pwok").addEventListener("click",()=>unlock(document.getElementById("pw").value));
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(e.target.value)});
+(async()=>{let sp="";try{sp=localStorage.getItem(PK)||""}catch(e){}
+  if(!(sp&&await unlock(sp,true)))document.getElementById("gate").hidden=false})();
+</script></body></html>
