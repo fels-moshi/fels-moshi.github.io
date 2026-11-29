@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第二種電気工事士模試 第1回 解答・採点</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --sheet:#ffffff; --ink:#1f2633; --muted:#5f6878;
+  --omr:#1f3864; --omr-soft:#e8edf6; --rule:#d5ddea; --mark:#1f2633;
+  --ok:#1f7a55; --ok-soft:#e3f2ea; --ng:#b4342b; --ng-soft:#f8e3e1; --focus:#3b6fc4;
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-head:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-head);font-size:1.45rem;line-height:1.35;margin:0;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:var(--omr);font-weight:700}
+.lead{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+header{display:grid;gap:4px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:2px solid var(--omr)}
+.tab{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid var(--omr);background:var(--sheet);color:var(--omr);border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--omr);color:var(--sheet)}
+.tab small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700}
+.btn{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--omr);color:var(--sheet);border-color:var(--omr);font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.oval:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet{background:var(--sheet);border:1.5px solid var(--omr);border-radius:4px;margin-bottom:12px}
+.blockhead{display:flex;justify-content:space-between;gap:8px;background:var(--omr-soft);color:var(--omr);font-weight:700;font-size:.82rem;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--omr);text-align:right}
+.ovals{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oval{width:2.4em;height:1.7em;border-radius:50%;border:1.5px solid var(--omr);background:transparent;color:var(--omr);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.oval[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--sheet)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.card h3{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:.9rem;color:var(--muted);font-weight:400}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--f-head);font-size:1.1rem;margin:24px 0 8px}
+.wrong{display:flex;flex-wrap:wrap;gap:6px}
+.wrong span{font-size:.82rem;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.wrong b{color:var(--ng)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ng-soft);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.88rem}
+.howto{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto a{color:var(--omr)}
+footer{margin-top:32px;font-size:.78rem;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">第二種電気工事士 オリジナル模擬試験 全3回（フェルス模試制作部）</div>
+  <h1>第1回 解答・採点シート</h1>
+  <p class="lead">問題を解きながら番号をタップしてください。終わったら「採点する」で、科目ごとの得点・合格基準との比較と、まちがえた問題が出ます。名前などの入力は不要で、解答はこの端末の中だけに残ります。</p>
+</header>
+<section id="gate" class="card" hidden style="margin-bottom:16px">
+  <h3>合言葉を入れてください</h3>
+  <p class="note" style="margin:0 0 8px">合言葉は、本書の「本書の使い方」（紙の本は「本書の構成と使い方」）のページに書いてあります。一度入れると、この端末では次から入力不要です。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pw" class="btn" style="flex:1;min-width:10em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉"><button class="btn primary" id="pwok">はじめる</button></div>
+  <p class="note" id="pwmsg" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-S" aria-selected="true" data-v="S">解答<small id="cnt-S">0/50</small></button>
+  <button class="tab" role="tab" id="tab-res" aria-selected="false" data-v="res">結果<small>採点</small></button>
+</div>
+<section id="v-sheet">
+  <div class="bar">
+    <div><span class="timer" id="timer">2:00:00</span> <span class="note" style="display:inline">残り時間（本番と同じ120分）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="tbtn">タイマー開始</button>
+      <button class="btn primary" id="grade">採点する</button>
+    </div>
+  </div>
+  <div class="howto">使い方<ol><li>本の問題を見ながら、選んだ番号をタップします（もう一度タップで取り消し）。</li><li>全問終わったら「採点する」。</li><li>紙に書きたい方は<a href="answer-sheet-r1.pdf">印刷用の解答用紙（PDF）</a>をお使いください。</li></ol></div>
+  <div id="sheet"></div>
+  <div class="bar"><button class="btn" id="clear">この回の解答をすべて消す</button><button class="btn primary" id="grade2">採点する</button></div>
+  <div id="confirm" hidden class="confirm">この回の解答をすべて消します。よろしいですか？ <button class="btn" id="cyes">消す</button><button class="btn" id="cno">やめる</button></div>
+</section>
+<section id="v-res" hidden></section>
+</div>
+<footer>本模擬試験は一般財団法人 電気技術者試験センター・経済産業省が発行・監修・公認するものではありません。 © フェルス模試制作部</footer>
+</div>
+<script>
+const KEY=[[0, 1, 4, "bc3c275a974e205a", 2], [0, 2, 4, "731deb1b5ef1f5c1", 2], [0, 3, 4, "8125b41b6cf47b8c", 2], [0, 4, 4, "4e7a367c4dcf5772", 2], [0, 5, 4, "31d8325002aeda61", 2], [1, 6, 4, "6a344f95f1f98d63", 2], [1, 7, 4, "2be017b9d4090a65", 2], [1, 8, 4, "a578f9c504ce6987", 2], [1, 9, 4, "91142f95e2385af2", 2], [1, 10, 4, "c76f8bb31b3ea52c", 2], [2, 11, 4, "c64a70fe2c15797a", 2], [2, 12, 4, "041a938a6ea1548e", 2], [2, 13, 4, "7487798567e8fde5", 2], [2, 14, 4, "f466eef7a0da222b", 2], [2, 15, 4, "91a4d561833a0c03", 2], [2, 16, 4, "2de7785e4b144c5e", 2], [2, 17, 4, "dacbf26165b99454", 2], [2, 18, 4, "8b7d475bca583eb9", 2], [3, 19, 4, "0f3bc2ca4cf7d741", 2], [3, 20, 4, "9ad3f404d9803105", 2], [3, 21, 4, "ed095e7fef1a4782", 2], [3, 22, 4, "cee31b75ed03c231", 2], [3, 23, 4, "333d0b7e6a1cdac4", 2], [4, 24, 4, "e71868bc1a98f30e", 2], [4, 25, 4, "577d65999f8fecee", 2], [4, 26, 4, "ac37c7176b487668", 2], [4, 27, 4, "61099b69cd43a36d", 2], [5, 28, 4, "23d11580959e45b2", 2], [5, 29, 4, "dfafba3cc356af72", 2], [5, 30, 4, "902987d11f620324", 2], [6, 31, 4, "f9c3fc5207f04143", 2], [6, 32, 4, "eb6d3791b7a406c5", 2], [6, 33, 4, "8297c1c5abac6224", 2], [6, 34, 4, "ff3ac8ca7095ba7f", 2], [6, 35, 4, "23d9c0450417673e", 2], [6, 36, 4, "0c781785197ca566", 2], [6, 37, 4, "52630fb407cd7e5b", 2], [6, 38, 4, "4533a65a5936e070", 2], [6, 39, 4, "a1dfe583af047df9", 2], [6, 40, 4, "428582405c7c256e", 2], [6, 41, 4, "53fac04589fda88b", 2], [6, 42, 4, "fc866da2c8ee56b5", 2], [6, 43, 4, "f5dc47be07f4d8ef", 2], [6, 44, 4, "2f4d889c8cc8fb4b", 2], [6, 45, 4, "7ce6369c18d60225", 2], [6, 46, 4, "01e309b1e9877df3", 2], [6, 47, 4, "ed6761af4792d9de", 2], [6, 48, 4, "da85a59b16bad757", 2], [6, 49, 4, "323e982b89035939", 2], [6, 50, 4, "5fae78c4a8682b86", 2]];
+const SUBJ=[["電気に関する基礎理論", 0], ["配電理論及び配線設計", 0], ["電気機器・配線器具・材料・工具", 0], ["電気工事の施工方法", 0], ["一般用電気工作物等の検査方法", 0], ["一般用電気工作物等の保安に関する法令", 0], ["配線図", 0]];
+const LAB=[];const L=m=>m?(LAB[+m-1]||m):m;
+const CHK="a98fa630348eede5";
+const ST="denko2_2027_r1_v1";
+const PK="denko2_2027_pass";
+const TOT=7200;
+let PASS="", ans={}, view="S", remain=TOT, running=false, tick=null;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+const norm=t=>t.normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+try{const s=JSON.parse(localStorage.getItem(ST)||"{}"); ans=s.ans||{}; if(typeof s.remain==="number") remain=s.remain;}catch(e){}
+function save(){try{localStorage.setItem(ST,JSON.stringify({ans,remain}))}catch(e){}}
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function counts(){document.getElementById("cnt-S").textContent=KEY.filter(q=>ans[q[1]]).length+"/"+KEY.length}
+function render(){
+  const el=document.getElementById("sheet"); el.innerHTML="";
+  SUBJ.forEach((s,si)=>{const qs=KEY.filter(q=>q[0]===si);
+    const box=document.createElement("div");box.className="sheet";
+    box.innerHTML=`<div class="blockhead"><span>${s[0]}</span><span>問${qs[0][1]}〜${qs[qs.length-1][1]}</span></div>`;
+    qs.forEach(q=>{const r=document.createElement("div");r.className="row";let inner="";
+      for(let i=1;i<=q[2];i++){const m=String(i);inner+=`<button class="oval" aria-pressed="${ans[q[1]]===m}" data-n="${q[1]}" data-m="${m}" aria-label="問${q[1]} ${L(m)}">${L(m)}</button>`}
+      r.innerHTML=`<div class="qno">${q[1]}</div><div class="ovals">${inner}</div>`;box.appendChild(r)});
+    el.appendChild(box)});
+}
+document.getElementById("sheet").addEventListener("click",e=>{
+  const b=e.target.closest(".oval");if(!b)return;const n=b.dataset.n,m=b.dataset.m;
+  ans[n]=ans[n]===m?"":m;save();
+  b.parentElement.querySelectorAll(".oval").forEach(o=>o.setAttribute("aria-pressed",ans[n]===o.dataset.m));counts()});
+async function grade(){
+  const r=SUBJ.map(()=>[0,0,0,0]),wrong=[];
+  for(const q of KEY){const a=ans[q[1]];const c=!!a&&(await sha(PASS+"|1|"+q[1]+"|"+a))===q[3];const s=r[q[0]];s[1]++;s[3]+=q[4];if(c){s[0]++;s[2]+=q[4]}else wrong.push(q)}
+  const pt=r.reduce((a,s)=>a+s[2],0),full=r.reduce((a,s)=>a+s[3],0),answered=KEY.filter(q=>ans[q[1]]).length;
+  const subOK=r.every((s,i)=>s[2]>=s[3]*SUBJ[i][1]-1e-9), totOK=pt>=full*0.6-1e-9;
+  const cards=r.map((s,i)=>`<div class="card"><h3>${SUBJ[i][0]}</h3><div class="big">${s[2]}<small> / ${s[3]}点（${s[0]}/${s[1]}問）</small></div>${SUBJ[i][1]>0?`<p class="note" style="color:${s[2]>=s[3]*SUBJ[i][1]?'var(--ok)':'var(--ng)'}">基準 ${Math.ceil(s[3]*SUBJ[i][1])}点以上：${s[2]>=s[3]*SUBJ[i][1]?'達成':'未達'}</p>`:''}</div>`).join("");
+  const wl=wrong.map(q=>`<span>問${q[1]}　<b>×</b>（あなたの解答 ${L(ans[q[1]])||"未解答"}）</span>`).join("");
+  document.getElementById("v-res").innerHTML=`
+  <div class="summary">
+    <div class="card"><h3>合計</h3><div class="big">${pt}<small> / ${full}点</small></div><p class="note">解答した問題 ${answered} / ${KEY.length}問</p>
+    <p class="note" style="font-weight:700;color:${subOK&&totOK?'var(--ok)':'var(--ng)'}">${subOK&&totOK?'合格基準を満たしています':'合格基準に届いていません'}（100点満点中60点以上）</p></div>
+    ${cards}
+  </div>
+  <h2>まちがえた問題（${wrong.length}問）</h2>
+  <div class="wrong">${wl||"<span>すべて正解です</span>"}</div>
+  <p class="note">正しい答えと解説は、本の解答・解説編で確認してください。この結果は本試験の合否を保証するものではありません。</p>`;
+  show("res");
+}
+function show(v){view=v;["S","res"].forEach(x=>document.getElementById("tab-"+x).setAttribute("aria-selected",x===v));
+  document.getElementById("v-sheet").hidden=v==="res";document.getElementById("v-res").hidden=v!=="res";if(v!=="res")render();window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{t.dataset.v==="res"?grade():show(t.dataset.v)}));
+["grade","grade2"].forEach(x=>document.getElementById(x).addEventListener("click",grade));
+document.getElementById("tbtn").addEventListener("click",e=>{running=!running;e.target.textContent=running?"一時停止":"タイマー再開";
+  if(running)tick=setInterval(()=>{if(remain>0){remain--;document.getElementById("timer").textContent=fmt(remain);if(remain%10===0)save()}else{clearInterval(tick);running=false;e.target.textContent="時間終了"}},1000);else clearInterval(tick)});
+document.getElementById("clear").addEventListener("click",()=>document.getElementById("confirm").hidden=false);
+document.getElementById("cno").addEventListener("click",()=>document.getElementById("confirm").hidden=true);
+document.getElementById("cyes").addEventListener("click",()=>{ans={};remain=TOT;document.getElementById("timer").textContent=fmt(remain);save();document.getElementById("confirm").hidden=true;render();counts()});
+document.getElementById("timer").textContent=fmt(remain);
+async function unlock(p,quiet){const n=norm(p);if((await sha("check|"+n))===CHK){PASS=n;try{localStorage.setItem(PK,n)}catch(e){}
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;render();counts();return true}
+  if(!quiet)document.getElementById("pwmsg").textContent="合言葉がちがいます。本に書いてある文字をそのまま入れてください。";return false}
+document.getElementById("pwok").addEventListener("click",()=>unlock(document.getElementById("pw").value));
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(e.target.value)});
+(async()=>{let sp="";try{sp=localStorage.getItem(PK)||""}catch(e){}
+  if(!(sp&&await unlock(sp,true)))document.getElementById("gate").hidden=false})();
+</script>
+</body></html>
