@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>介護福祉士模試 第2回 解答・採点</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --sheet:#ffffff; --ink:#1f2633; --muted:#5f6878;
+  --omr:#1f3864; --omr-soft:#e8edf6; --rule:#d5ddea; --mark:#1f2633;
+  --ok:#1f7a55; --ok-soft:#e3f2ea; --ng:#b4342b; --ng-soft:#f8e3e1; --focus:#3b6fc4;
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-head:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --sheet:#1c2028; --ink:#e7e9ee; --muted:#a3abb8;
+  --omr:#8fb0e6; --omr-soft:#1f2a3d; --rule:#334058; --mark:#eef1f6;
+  --ok:#5fc597; --ok-soft:#183027; --ng:#ef8a80; --ng-soft:#3a1f1d; --focus:#8fb0e6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-head);font-size:1.45rem;line-height:1.35;margin:0;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:var(--omr);font-weight:700}
+.lead{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+header{display:grid;gap:4px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:2px solid var(--omr)}
+.tab{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid var(--omr);background:var(--sheet);color:var(--omr);border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--omr);color:var(--sheet)}
+.tab small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700}
+.btn{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--omr);color:var(--sheet);border-color:var(--omr);font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.oval:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet{background:var(--sheet);border:1.5px solid var(--omr);border-radius:4px;margin-bottom:12px}
+.blockhead{display:flex;justify-content:space-between;gap:8px;background:var(--omr-soft);color:var(--omr);font-weight:700;font-size:.82rem;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--omr);text-align:right}
+.ovals{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oval{width:2.4em;height:1.7em;border-radius:50%;border:1.5px solid var(--omr);background:transparent;color:var(--omr);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.oval[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--sheet)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.card h3{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:.9rem;color:var(--muted);font-weight:400}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--f-head);font-size:1.1rem;margin:24px 0 8px}
+.wrong{display:flex;flex-wrap:wrap;gap:6px}
+.wrong span{font-size:.82rem;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.wrong b{color:var(--ng)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ng-soft);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.88rem}
+.howto{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto a{color:var(--omr)}
+footer{margin-top:32px;font-size:.78rem;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">介護福祉士 オリジナル模擬試験 全3回（フェルス模試制作部）</div>
+  <h1>第2回 解答・採点シート</h1>
+  <p class="lead">問題を解きながら番号をタップしてください。終わったら「採点する」で、科目ごとの得点・合格基準との比較と、まちがえた問題が出ます。名前などの入力は不要で、解答はこの端末の中だけに残ります。</p>
+</header>
+<section id="gate" class="card" hidden style="margin-bottom:16px">
+  <h3>合言葉を入れてください</h3>
+  <p class="note" style="margin:0 0 8px">合言葉は、本書の「本書の使い方」（紙の本は「本書の構成と使い方」）のページに書いてあります。一度入れると、この端末では次から入力不要です。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pw" class="btn" style="flex:1;min-width:10em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉"><button class="btn primary" id="pwok">はじめる</button></div>
+  <p class="note" id="pwmsg" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-S" aria-selected="true" data-v="S">解答<small id="cnt-S">0/125</small></button>
+  <button class="tab" role="tab" id="tab-res" aria-selected="false" data-v="res">結果<small>採点</small></button>
+</div>
+<section id="v-sheet">
+  <div class="bar">
+    <div><span class="timer" id="timer">3:40:00</span> <span class="note" style="display:inline">残り時間（本番と同じ220分）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="tbtn">タイマー開始</button>
+      <button class="btn primary" id="grade">採点する</button>
+    </div>
+  </div>
+  <div class="howto">使い方<ol><li>本の問題を見ながら、選んだ番号をタップします（もう一度タップで取り消し）。</li><li>全問終わったら「採点する」。</li><li>紙に書きたい方は<a href="answer-sheet-r2.pdf">印刷用の解答用紙（PDF）</a>をお使いください。</li></ol></div>
+  <div id="sheet"></div>
+  <div class="bar"><button class="btn" id="clear">この回の解答をすべて消す</button><button class="btn primary" id="grade2">採点する</button></div>
+  <div id="confirm" hidden class="confirm">この回の解答をすべて消します。よろしいですか？ <button class="btn" id="cyes">消す</button><button class="btn" id="cno">やめる</button></div>
+</section>
+<section id="v-res" hidden></section>
+</div>
+<footer>本模擬試験は公益財団法人 社会福祉振興・試験センター・厚生労働省が発行・監修・公認するものではありません。 © フェルス模試制作部</footer>
+</div>
+<script>
+const KEY=[[0, 1, 5, "d62edbe8cf55da62", 1], [0, 2, 5, "fbd4167d998db02e", 1], [0, 3, 5, "4942c0da1eb2e92d", 1], [0, 4, 5, "27fb896c463b25b9", 1], [0, 5, 5, "d7b090ec6127f61b", 1], [0, 6, 5, "4ad970a5a12950b3", 1], [0, 7, 5, "c2f5376c0771453b", 1], [0, 8, 5, "115c79eceb0099c3", 1], [0, 9, 5, "114babf91eb8b7cc", 1], [0, 10, 5, "c995382232c98f4d", 1], [0, 11, 5, "4b9ba2980a9eae7e", 1], [0, 12, 5, "a4718f4fb8d6fb92", 1], [2, 13, 5, "f095ac1795dcc592", 1], [2, 14, 5, "5e8f3a924fe9724b", 1], [2, 15, 5, "efaacf36066a5647", 1], [2, 16, 5, "3360e04e997fd12c", 1], [2, 17, 5, "8290281bba46d0b6", 1], [2, 18, 5, "ac481e82256e5bff", 1], [2, 19, 5, "8a4e267c6ffaaab6", 1], [2, 20, 5, "1f2baf518a312f04", 1], [2, 21, 5, "fe9d27bfec255233", 1], [2, 22, 5, "738466d0e304110b", 1], [2, 23, 5, "fd335a4cd834ef7e", 1], [2, 24, 5, "aa2723349264bc80", 1], [1, 25, 5, "b9493c7f3ceaa473", 1], [1, 26, 5, "e16d0be9f0f0c742", 1], [1, 27, 5, "b80a8bed4ad3c210", 1], [1, 28, 5, "29f3b29fa3d0f510", 1], [1, 29, 5, "5eb9bfa983e5505d", 1], [1, 30, 5, "5bfcd9a3638cac48", 1], [1, 31, 5, "6275ef0a630e5ee7", 1], [1, 32, 5, "e390bcde50b54377", 1], [1, 33, 5, "9c8ef3805d5136ef", 1], [1, 34, 5, "5f1b9fe2eec3a62a", 1], [3, 35, 5, "09d5d0bd88ed4c60", 1], [3, 36, 5, "7723d33f8193749a", 1], [3, 37, 5, "987fdce17a7c35d1", 1], [3, 38, 5, "47af6140c14f7d4f", 1], [3, 39, 5, "9f37aa034fb2f3b9", 1], [3, 40, 5, "46e59a894896d23c", 1], [3, 41, 5, "a40f991dda6dc3ee", 1], [3, 42, 5, "86a8e8a98149182a", 1], [3, 43, 5, "cfb10583e2998ebf", 1], [3, 44, 5, "e31aeeefeb9df33d", 1], [3, 45, 5, "393756c62bf1f828", 1], [3, 46, 5, "8e7797c8f36ab00b", 1], [3, 47, 5, "cfd67af3ea22fbca", 1], [3, 48, 5, "b23a8457cbe6450e", 1], [3, 49, 5, "90cb0797ff38d68b", 1], [3, 50, 5, "ec920382084b239b", 1], [3, 51, 5, "38d0e1f3ae6a30e9", 1], [3, 52, 5, "7e60634ce79044d2", 1], [3, 53, 5, "2e2ad06a7d0f8056", 1], [3, 54, 5, "4af30b6b9964ce13", 1], [3, 55, 5, "b4ac1e0af1a723a4", 1], [3, 56, 5, "1678584460e91b46", 1], [3, 57, 5, "04b45ea3f4bdaea6", 1], [3, 58, 5, "ad321b75afec7c8c", 1], [3, 59, 5, "bca5a194f47b906b", 1], [3, 60, 5, "197ace56beb6d453", 1], [4, 61, 5, "41a7320bf3fe07f2", 1], [4, 62, 5, "251b2184837e8bad", 1], [4, 63, 5, "e41497c30d759c11", 1], [4, 64, 5, "24cd925cfa660c8e", 1], [4, 65, 5, "622d0e28f578c352", 1], [4, 66, 5, "41caaa200da5871c", 1], [4, 67, 5, "97b129aa99c29c56", 1], [4, 68, 5, "dc6379a0c59f47f1", 1], [4, 69, 5, "0be857ea0d3e634f", 1], [4, 70, 5, "7216fc9435730cc2", 1], [4, 71, 5, "4a61e08055f2d01e", 1], [4, 72, 5, "87657558d3b4c319", 1], [5, 73, 5, "4254258de5c77a5b", 1], [5, 74, 5, "d08c0c39d704bd5e", 1], [5, 75, 5, "2f5f91ca1a809ac5", 1], [5, 76, 5, "fb202a779a1853c6", 1], [5, 77, 5, "e3134d0bf869b19c", 1], [5, 78, 5, "a56121833d8f90fa", 1], [5, 79, 5, "282be2c56729caf8", 1], [5, 80, 5, "cbdd6e57391e75a9", 1], [6, 81, 5, "489d8fa6f6451d64", 1], [6, 82, 5, "ec1413d34e0bece7", 1], [6, 83, 5, "85e56c340e84039a", 1], [6, 84, 5, "f84516cf24e3abec", 1], [6, 85, 5, "b3554f5e92782306", 1], [6, 86, 5, "687a05d352e54f2b", 1], [6, 87, 5, "c35743f700b4bd33", 1], [6, 88, 5, "a40f3e7fa4a3bf0c", 1], [6, 89, 5, "bc963027b6c570ff", 1], [6, 90, 5, "06dc29346bfd12d5", 1], [7, 91, 5, "640e693d631a7e01", 1], [7, 92, 5, "ed8ee46c7a9e7081", 1], [7, 93, 5, "6d6cfb2b203e7061", 1], [7, 94, 5, "fa15cf9ba2541eda", 1], [7, 95, 5, "8c236efdfeddb721", 1], [7, 96, 5, "c58520e2d3982193", 1], [7, 97, 5, "57fce4229d299582", 1], [7, 98, 5, "dc72550f013a6f95", 1], [7, 99, 5, "52e275e07e09d1c9", 1], [7, 100, 5, "f938f3564b8f42d7", 1], [8, 101, 5, "723ee54de8e397ee", 1], [8, 102, 5, "38bc92b26454dfcd", 1], [8, 103, 5, "6f11d9295dd88ace", 1], [8, 104, 5, "4940021ca2beae11", 1], [8, 105, 5, "f3afd3b87d13b048", 1], [9, 106, 5, "4a8f9612954409a9", 1], [9, 107, 5, "f8efea6d891c611e", 1], [9, 108, 5, "a644144f608bbba1", 1], [9, 109, 5, "a903b8f8277f1880", 1], [9, 110, 5, "07edd4d518570336", 1], [9, 111, 5, "8063fcf2a5a42258", 1], [9, 112, 5, "4e5a2d6afec3a3d2", 1], [9, 113, 5, "57165faa3d06e0ad", 1], [10, 114, 5, "284e0213453321a8", 1], [10, 115, 5, "b3464213b8806d5b", 1], [10, 116, 5, "97bce67fe280d697", 1], [10, 117, 5, "befc9c9e3b5a2c78", 1], [10, 118, 5, "42d50d66180de27b", 1], [10, 119, 5, "4f82b459610bdf5d", 1], [10, 120, 5, "a3baaac7dc76a68a", 1], [10, 121, 5, "69ffd810f006d78e", 1], [10, 122, 5, "5e3f347034e6203f", 1], [10, 123, 5, "4775e76421fc3a45", 1], [10, 124, 5, "f37ad506a86f56ca", 1], [10, 125, 5, "26620ae9f067a9c6", 1]];
+const SUBJ=[["人間の尊厳と自立、介護の基本", 0.0001], ["人間関係とコミュニケーション、コミュニケーション技術", 0.0001], ["社会の理解", 0.0001], ["生活支援技術", 0.0001], ["こころとからだのしくみ", 0.0001], ["発達と老化の理解", 0.0001], ["認知症の理解", 0.0001], ["障害の理解", 0.0001], ["医療的ケア", 0.0001], ["介護過程", 0.0001], ["総合問題", 0.0001]];
+const CHK="dbbef9cf30f81940";
+const ST="kaigo_2027_r2_v1";
+const PK="kaigo_2027_pass";
+const TOT=13200;
+let PASS="", ans={}, view="S", remain=TOT, running=false, tick=null;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+const norm=t=>t.normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+try{const s=JSON.parse(localStorage.getItem(ST)||"{}"); ans=s.ans||{}; if(typeof s.remain==="number") remain=s.remain;}catch(e){}
+function save(){try{localStorage.setItem(ST,JSON.stringify({ans,remain}))}catch(e){}}
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function counts(){document.getElementById("cnt-S").textContent=KEY.filter(q=>ans[q[1]]).length+"/"+KEY.length}
+function render(){
+  const el=document.getElementById("sheet"); el.innerHTML="";
+  SUBJ.forEach((s,si)=>{const qs=KEY.filter(q=>q[0]===si);
+    const box=document.createElement("div");box.className="sheet";
+    box.innerHTML=`<div class="blockhead"><span>${s[0]}</span><span>問${qs[0][1]}〜${qs[qs.length-1][1]}</span></div>`;
+    qs.forEach(q=>{const r=document.createElement("div");r.className="row";let inner="";
+      for(let i=1;i<=q[2];i++){const m=String(i);inner+=`<button class="oval" aria-pressed="${ans[q[1]]===m}" data-n="${q[1]}" data-m="${m}" aria-label="問${q[1]} ${m}">${m}</button>`}
+      r.innerHTML=`<div class="qno">${q[1]}</div><div class="ovals">${inner}</div>`;box.appendChild(r)});
+    el.appendChild(box)});
+}
+document.getElementById("sheet").addEventListener("click",e=>{
+  const b=e.target.closest(".oval");if(!b)return;const n=b.dataset.n,m=b.dataset.m;
+  ans[n]=ans[n]===m?"":m;save();
+  b.parentElement.querySelectorAll(".oval").forEach(o=>o.setAttribute("aria-pressed",ans[n]===o.dataset.m));counts()});
+async function grade(){
+  const r=SUBJ.map(()=>[0,0,0,0]),wrong=[];
+  for(const q of KEY){const a=ans[q[1]];const c=!!a&&(await sha(PASS+"|2|"+q[1]+"|"+a))===q[3];const s=r[q[0]];s[1]++;s[3]+=q[4];if(c){s[0]++;s[2]+=q[4]}else wrong.push(q)}
+  const pt=r.reduce((a,s)=>a+s[2],0),full=r.reduce((a,s)=>a+s[3],0),answered=KEY.filter(q=>ans[q[1]]).length;
+  const subOK=r.every((s,i)=>s[2]>=s[3]*SUBJ[i][1]-1e-9), totOK=pt>=full*0.6-1e-9;
+  const cards=r.map((s,i)=>`<div class="card"><h3>${SUBJ[i][0]}</h3><div class="big">${s[2]}<small> / ${s[3]}点（${s[0]}/${s[1]}問）</small></div><p class="note" style="color:${s[2]>=s[3]*SUBJ[i][1]?'var(--ok)':'var(--ng)'}">基準 ${Math.ceil(s[3]*SUBJ[i][1])}点以上：${s[2]>=s[3]*SUBJ[i][1]?'達成':'未達'}</p></div>`).join("");
+  const wl=wrong.map(q=>`<span>問${q[1]}　<b>×</b>（あなたの解答 ${ans[q[1]]||"未解答"}）</span>`).join("");
+  document.getElementById("v-res").innerHTML=`
+  <div class="summary">
+    <div class="card"><h3>合計</h3><div class="big">${pt}<small> / ${full}点</small></div><p class="note">解答した問題 ${answered} / ${KEY.length}問</p>
+    <p class="note" style="font-weight:700;color:${subOK&&totOK?'var(--ok)':'var(--ng)'}">${subOK&&totOK?'合格基準を満たしています':'合格基準に届いていません'}（合計60％以上、かつ11科目群すべてで1点以上）</p></div>
+    ${cards}
+  </div>
+  <h2>まちがえた問題（${wrong.length}問）</h2>
+  <div class="wrong">${wl||"<span>すべて正解です</span>"}</div>
+  <p class="note">正しい答えと解説は、本の解答・解説編で確認してください。この結果は本試験の合否を保証するものではありません。</p>`;
+  show("res");
+}
+function show(v){view=v;["S","res"].forEach(x=>document.getElementById("tab-"+x).setAttribute("aria-selected",x===v));
+  document.getElementById("v-sheet").hidden=v==="res";document.getElementById("v-res").hidden=v!=="res";if(v!=="res")render();window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{t.dataset.v==="res"?grade():show(t.dataset.v)}));
+["grade","grade2"].forEach(x=>document.getElementById(x).addEventListener("click",grade));
+document.getElementById("tbtn").addEventListener("click",e=>{running=!running;e.target.textContent=running?"一時停止":"タイマー再開";
+  if(running)tick=setInterval(()=>{if(remain>0){remain--;document.getElementById("timer").textContent=fmt(remain);if(remain%10===0)save()}else{clearInterval(tick);running=false;e.target.textContent="時間終了"}},1000);else clearInterval(tick)});
+document.getElementById("clear").addEventListener("click",()=>document.getElementById("confirm").hidden=false);
+document.getElementById("cno").addEventListener("click",()=>document.getElementById("confirm").hidden=true);
+document.getElementById("cyes").addEventListener("click",()=>{ans={};remain=TOT;document.getElementById("timer").textContent=fmt(remain);save();document.getElementById("confirm").hidden=true;render();counts()});
+document.getElementById("timer").textContent=fmt(remain);
+async function unlock(p,quiet){const n=norm(p);if((await sha("check|"+n))===CHK){PASS=n;try{localStorage.setItem(PK,n)}catch(e){}
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;render();counts();return true}
+  if(!quiet)document.getElementById("pwmsg").textContent="合言葉がちがいます。本に書いてある文字をそのまま入れてください。";return false}
+document.getElementById("pwok").addEventListener("click",()=>unlock(document.getElementById("pw").value));
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(e.target.value)});
+(async()=>{let sp="";try{sp=localStorage.getItem(PK)||""}catch(e){}
+  if(!(sp&&await unlock(sp,true)))document.getElementById("gate").hidden=false})();
+</script>
+</body></html>
